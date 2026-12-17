@@ -60,6 +60,22 @@ function shape(t){
 }
 function size(){const d=devicePixelRatio||1;W=c.clientWidth;H=c.clientHeight;c.width=W*d;c.height=H*d;x.setTransform(d,0,0,d,0,0)}
 function burst(){for(const p of pts){p.vx+=(Math.random()-.5)*40;p.vy+=(Math.random()-.5)*40;p.vz+=(Math.random()-.5)*40}}
+function float(p,t){
+  if(still)return [p.x,p.y,p.z];
+  const T=t/1000,d=Math.hypot(p.x,p.y),a=Math.atan2(p.y,p.x);let X=p.x,Y=p.y,Z=p.z,k;
+  switch(i%9){
+    case 0:Z+=Math.sin(p.x/28+T*3)*30;Y+=Math.sin(p.x/45+T*2)*9;break;
+    case 1:k=1+.13*Math.sin(T*2.4);X*=k;Y*=k;Z*=k;break;
+    case 2:k=Math.sin(T*1.3)*p.y/80;[X,Z]=[X*Math.cos(k)+Z*Math.sin(k),Z*Math.cos(k)-X*Math.sin(k)];break;
+    case 3:Y-=Math.abs(Math.sin(T*2.6+p.x/110))*30-15;break;
+    case 4:k=Math.sin(T*5)*.14;X*=1+k;Y*=1-k;break;
+    case 5:k=Math.sin(d/16-T*4)*.11;X*=1+k;Y*=1+k;Z+=k*150;break;
+    case 6:k=a+Math.sin(T+d/40)*.45;X=Math.cos(k)*d;Y=Math.sin(k)*d;break;
+    case 7:X+=Math.sin(T*4+p.y/14)*16;break;
+    default:k=Math.max(0,Math.sin(T*1.7))**3*.6;X*=1+k*Math.sin(p.x*7);Y*=1+k*Math.cos(p.y*5);Z+=k*60*Math.sin(p.x+p.y);
+  }
+  return [p.x+(X-p.x)*.3,p.y+(Y-p.y)*.3,p.z+(Z-p.z)*.3];
+}
 function draw(t){
   x.clearRect(0,0,W,H);x.globalCompositeOperation='lighter';
   if(!drag&&!still){const m=i%6,T=t/1000;
@@ -69,7 +85,7 @@ function draw(t){
   for(const p of pts){
     if(still){p.x=p.tx;p.y=p.ty;p.z=p.tz}else{
       for(const a of ['x','y','z']){const v='v'+a;p[v]=(p[v]+(p['t'+a]-p[a])*.015)*.88;p[a]+=p[v]}}
-    const X=p.x*cy+p.z*sy,Z=p.z*cy-p.x*sy,Y=p.y*cx-Z*sx,D=p.y*sx+Z*cx,f=500/(500+D)*z0;
+    const [ax,ay,az]=float(p,t),X=ax*cy+az*sy,Z=az*cy-ax*sy,Y=ay*cx-Z*sx,D=ay*sx+Z*cx,f=500/(500+D)*z0;
     const u=W/2+X*f,v=H/2+Y*f,dx=u-mx,dy=v-my,r=Math.hypot(dx,dy);
     if(r<60&&!still){p.vx+=dx/(r+1)*2;p.vy+=dy/(r+1)*2}
     const s=Math.max(2,4.5*f);
@@ -286,5 +302,21 @@ section.on:nth-of-type(6n+5){animation-name:e4}
 section.on:nth-of-type(6n+6){animation-name:e5}
 @keyframes e5{from{opacity:0;transform:rotateX(-75deg) translateZ(150px)}}
 @media(prefers-reduced-motion:reduce){section.on:nth-of-type(n){animation:none}}
+</style>
+<style>
+#fx{display:none}
+#bg{opacity:.4}
+h1{filter:none;animation:none;background:none;color:#fff;-webkit-text-fill-color:#fff;text-transform:none;font-weight:500;letter-spacing:-.01em}
+main{text-shadow:0 1px 3px #000}
+section.on{transform:none;border-left:0;padding-left:0;animation:pro .45s ease-out!important}
+@keyframes pro{from{opacity:0;translate:0 12px}}
+.g .k{animation:none}
+.k{transform:none!important;box-shadow:none;border:1px solid #ffffff1f;border-radius:10px;background:#1c0a12d9}
+.k b,.k span{transform:none}
+.k b{color:#f0d49a}
+nav,footer{background:#12060bf2;border-color:#ffffff1a}
+nav a,footer button,.cta{clip-path:none;border-radius:8px;border:1px solid #ffffff26;background:transparent;box-shadow:none;text-transform:none;letter-spacing:0;font-size:.85rem}
+nav a[aria-current],.cta{background:#f0d49a;color:#1c0a12;border-color:#f0d49a}
+#num{font-size:1rem;font-weight:500;color:#cbb8bd}
 </style>
 </body></html>
