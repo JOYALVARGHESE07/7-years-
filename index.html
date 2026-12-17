@@ -28,20 +28,43 @@ const c=document.getElementById('c'),x=c.getContext('2d'),S=[...document.querySe
 const still=matchMedia('(prefers-reduced-motion: reduce)').matches,N=480;
 const pts=Array.from({length:N},()=>({x:(Math.random()-.5)*600,y:(Math.random()-.5)*600,z:(Math.random()-.5)*600,tx:0,ty:0,tz:0,vx:0,vy:0,vz:0}));
 let W,H,i=0,rx=0,ry=0,drag=null,moved=0,mx=-999,my=-999;
+const TAU=Math.PI*2,R1=n=>{const s=Math.sin(n*91.7+3)*43758.5;return s-Math.floor(s)};
+const ball=(u,n,r)=>{const y=1-2*u,q=Math.sqrt(1-y*y),a=n*2.4;return [Math.cos(a)*q*r,y*r,Math.sin(a)*q*r]};
+const cube=(n,r)=>{const f=n%6,a=(R1(n)*2-1)*r,b=(R1(n+.5)*2-1)*r,s=f%2?r:-r;return f<2?[s,a,b]:f<4?[a,s,b]:[a,b,s]};
+const F={
+about:(u,n)=>ball(u,n,88),
+languages:(u,n)=>{const k=n%3,a=u*TAU*3,x=Math.cos(a)*92,y=Math.sin(a)*92;return k===0?[x,y,0]:k===1?[x,0,y]:[0,x,y]},
+education:(u,n)=>cube(n,62),
+skills:(u,n)=>{const a=u*TAU,b=n*2.4,q=70+28*Math.cos(b);return [Math.cos(a)*q,Math.sin(a)*q,28*Math.sin(b)]},
+mindbridge:(u,n)=>{const k=n%8,z=n%16<8?-30:30,x=R1(n)*270-135;if(k<3)return [x,35,(R1(n+1)*2-1)*30];if(k<5)return [n%32<16?-65:65,-75+R1(n+2)*150,z];const d=Math.abs(x),y=d<65?30-95*(x/65)**2:-65+95*(d-65)/70;return k<7?[x,y,z]:[Math.round(x/18)*18,y+(35-y)*R1(n+3),z]},
+'eco-house':(u,n)=>{if(n%3){const p=cube(n,48);return [p[0],p[1]+30,p[2]]}const k=R1(n),s=n%2?1:-1;return [s*66*k,-72+54*k,(R1(n+2)-.5)*110]},
+drone:(u,n)=>{const k=n%4,sx=k%2?1:-1,sz=k<2?1:-1,a=R1(n)*TAU;return n%5?[sx*75+Math.cos(a)*38,-10,sz*55+Math.sin(a)*38]:[sx*75*R1(n+1),R1(n+2)*14,sz*55*R1(n+1)]},
+'swipe-up':(u,n)=>{const k=n%5;return [(R1(n)-.5)*90+(k-2)*18,(R1(n+1)-.5)*50+(2-k)*34,(k-2)*30]},
+odin:(u,n)=>{const y=u*190-95,a=y/22+(n%2)*Math.PI,k=n%9?1:R1(n)*2-1;return [Math.cos(a)*55*k,y,Math.sin(a)*55*k]},
+certificates:(u,n)=>{const a=u*TAU-Math.PI/2,s=u*10,f=s%1,m=Math.floor(s),r=(m%2?42+53*f:95-53*f);return [Math.cos(a)*r,Math.sin(a)*r,(n%3-1)*18]},
+ibm:(u,n)=>{const l=n%4,m=Math.floor(n/4)%25;return [(l-1.5)*70,(m%5-2)*36+R1(n)*6,(Math.floor(m/5)-2)*30]},
+work:(u,n)=>{const a=n*2.4;return n%4?[Math.cos(a)*70,R1(n)*60+20,Math.sin(a)*70]:[Math.sin(R1(n)*9+n)*16+(n%3-1)*30,20-R1(n+1)*120,(R1(n+2)-.5)*30]},
+journey:(u,n)=>{const a=u*TAU*3,r=30+u*70+(n%3)*9;return [Math.cos(a)*r,90-u*180,Math.sin(a)*r]},
+strengths:(u,n)=>{const k=Math.sqrt(R1(n)),f=n%4,t=(R1(n+1)*2-1)*k*85;return [f<2?t:(f-2.5)*2*85*k,-85+170*k,f<2?(f*2-1)*85*k:t]},
+hobbies:(u,n)=>{const x=(n%24)*10-115,z=Math.floor(n/24)*9-90;return [x,Math.sin(x/25)*22+Math.cos(z/20)*22,z]},
+goals:(u,n)=>{const a=n*2.4;if(u<.3){const k=u/.3;return [Math.cos(a)*34*k,-98+50*k,Math.sin(a)*34*k]}if(u<.8)return [Math.cos(a)*34,-48+(u-.3)*180,Math.sin(a)*34];return [(R1(n)-.5)*50*(u*2-1),42+(u-.8)*300,(R1(n+1)-.5)*40]},
+contact:(u,n)=>{const a=u*TAU,w=((n%9)/8-.5)*55,q=80+w*Math.cos(a/2);return [Math.cos(a)*q,w*Math.sin(a/2),Math.sin(a)*q]}};
 function shape(t){
+  const f=F[S[i].id.slice(2)];
+  if(f){pts.forEach((p,n)=>{const q=f(n/N,n);p.tx=q[0];p.ty=q[1];p.tz=q[2]});return}
   const o=document.createElement('canvas');o.width=300;o.height=200;const g=o.getContext('2d',{willReadFrequently:true});
-  g.font='900 150px Arial Black, Arial, sans-serif';const k=Math.min(1,280/g.measureText(t).width);
-  g.font='900 '+150*k+'px Arial Black, Arial, sans-serif';g.textAlign='center';g.textBaseline='middle';g.fillText(t,150,105);
+  g.font='900 150px Arial Black, Arial, sans-serif';g.textAlign='center';g.textBaseline='middle';g.fillText(t,150,105);
   const d=g.getImageData(0,0,300,200).data,a=[];
   for(let y=0;y<200;y+=5)for(let X=0;X<300;X+=5)if(d[(y*300+X)*4+3]>128)a.push([X-150,y-100]);
-  if(!a.length)return;
-  pts.forEach((p,n)=>{const q=a[n*a.length/N|0];p.tx=q[0];p.ty=q[1];p.tz=(n%3-1)*14});
+  pts.forEach((p,n)=>{const q=a[n*a.length/N|0];if(q){p.tx=q[0];p.ty=q[1];p.tz=(n%3-1)*14}});
 }
 function size(){const d=devicePixelRatio||1;W=c.clientWidth;H=c.clientHeight;c.width=W*d;c.height=H*d;x.setTransform(d,0,0,d,0,0)}
 function burst(){for(const p of pts){p.vx+=(Math.random()-.5)*40;p.vy+=(Math.random()-.5)*40;p.vz+=(Math.random()-.5)*40}}
 function draw(t){
   x.clearRect(0,0,W,H);x.globalCompositeOperation='lighter';
-  if(!drag){ry+=((still?0:Math.sin(t/1400)*.5)-ry)*.03;rx+=(0-rx)*.03}
+  if(!drag&&!still){const m=i%6,T=t/1000;
+    const want=[Math.sin(T*.7)*.5,0],w=m===0?want:m===1?[ry+.014,.25]:m===2?[Math.sin(T)*.9,Math.cos(T*.8)*.35]:m===3?[ry-.011,Math.sin(T*.6)*.6]:m===4?[Math.sin(T*.5)*.3,-.55+Math.sin(T)*.15]:[ry+.02,Math.sin(T*1.4)*.25];
+    ry+=(w[0]-ry)*(m%2?1:.04);rx+=(w[1]-rx)*.04}
   const cy=Math.cos(ry),sy=Math.sin(ry),cx=Math.cos(rx),sx=Math.sin(rx),z0=Math.min(W/320,H/210);
   for(const p of pts){
     if(still){p.x=p.tx;p.y=p.ty;p.z=p.tz}else{
@@ -50,7 +73,7 @@ function draw(t){
     const u=W/2+X*f,v=H/2+Y*f,dx=u-mx,dy=v-my,r=Math.hypot(dx,dy);
     if(r<60&&!still){p.vx+=dx/(r+1)*2;p.vy+=dy/(r+1)*2}
     const s=Math.max(2,4.5*f);
-    x.fillStyle=r<90?'#ffb3a0':D<0?'#ff3348':'#a30f24';x.fillRect(u-s/2,v-s/2,s,s);
+    x.fillStyle=r<90?'#fff6e0':D<-4?'#f5cd72':D<4?'#ff3d55':'#9c1c4a';x.fillRect(u-s/2,v-s/2,s,s);
   }
   x.globalCompositeOperation='source-over';requestAnimationFrame(draw);
 }
@@ -94,37 +117,28 @@ let px=0,py=0;
 (()=>{
 if(!window.THREE)return;
 let R;try{R=new THREE.WebGLRenderer({canvas:b,antialias:true})}catch(e){return}
-R.setPixelRatio(Math.min(devicePixelRatio||1,1.5));R.setClearColor(0x190306);
-const sc=new THREE.Scene(),cam=new THREE.PerspectiveCamera(68,1,.1,200);sc.fog=new THREE.Fog(0x190306,12,95);
-const skin=()=>{const o=document.createElement('canvas');o.width=128;o.height=512;const g=o.getContext('2d');
-  const gr=g.createLinearGradient(0,0,0,512);gr.addColorStop(0,'#d93a24');gr.addColorStop(.6,'#7a0f18');gr.addColorStop(1,'#1c0306');g.fillStyle=gr;g.fillRect(0,0,128,512);
-  g.strokeStyle='#ff8a6a';g.lineWidth=2;g.strokeRect(2,2,124,508);
-  for(let n=0;n<14;n++){let X=10+Math.random()*108,Y=Math.random()*480;g.globalAlpha=.3+Math.random()*.6;g.beginPath();g.moveTo(X,Y);Y+=20+Math.random()*60;g.lineTo(X,Y);X+=Math.random()*40-20;Y+=16;g.lineTo(X,Y);g.lineTo(X,Y+Math.random()*50);g.stroke();g.fillStyle='#ffd2b8';g.fillRect(X-3,Y-3,6,6)}
-  return new THREE.CanvasTexture(o)};
-const mats=[0,1,2,3].map(()=>new THREE.MeshBasicMaterial({map:skin()}));
-const box=new THREE.BoxGeometry(1,1,1),towers=[];
-for(let n=0;n<70;n++){const m=new THREE.Mesh(box,mats[n%4]),side=n%2?1:-1,h=6+Math.random()*20;
-  m.scale.set(1.5+Math.random()*2.5,h,1.5+Math.random()*2.5);m.position.set(side*(5.5+Math.random()*13),-9+h/2,-Math.random()*110);sc.add(m);towers.push(m)}
-const glow=(c,o)=>new THREE.MeshBasicMaterial({color:c,transparent:true,opacity:o,blending:THREE.AdditiveBlending,depthWrite:false});
-const floor=new THREE.GridHelper(220,70,0xff2438,0x5a0a14);floor.position.y=-9;sc.add(floor);
-const beams=[[-3.5,3],[4,-2.5],[-5,-4]].map(([X,Y])=>{const m=new THREE.Mesh(box,glow(0xff6a55,.55));m.scale.set(.05,.05,160);m.position.set(X,Y,-60);sc.add(m);return m});
-const dials=[-1,1].map(side=>{const g=new THREE.Group();
-  [2,1.5,.6].forEach((r,k)=>g.add(new THREE.Mesh(new THREE.TorusGeometry(r,k?.04:.14,8,60),glow(side<0?0xff4a3a:0xffb59a,.8))));
-  for(let n=0;n<36;n++){const t=new THREE.Mesh(box,glow(0xffd9c8,.7)),a=n/36*Math.PI*2;t.scale.set(n%3?.12:.35,.04,.04);t.position.set(Math.cos(a)*1.75,Math.sin(a)*1.75,0);t.rotation.z=a;g.add(t)}
-  g.position.set(side*6,1.5,-17);sc.add(g);return g});
-const N=500,pos=new Float32Array(N*3),geo=new THREE.BufferGeometry();geo.setAttribute('position',new THREE.BufferAttribute(pos,3));
-const dot=document.createElement('canvas');dot.width=dot.height=64;const dg=dot.getContext('2d'),rg=dg.createRadialGradient(32,32,0,32,32,32);rg.addColorStop(0,'#fff');rg.addColorStop(.3,'#ffb09a');rg.addColorStop(1,'transparent');dg.fillStyle=rg;dg.fillRect(0,0,64,64);
-sc.add(new THREE.Points(geo,new THREE.PointsMaterial({size:.35,map:new THREE.CanvasTexture(dot),transparent:true,blending:THREE.AdditiveBlending,depthWrite:false})));
+R.setPixelRatio(Math.min(devicePixelRatio||1,1.5));R.setClearColor(0x17030c);
+const sc=new THREE.Scene(),cam=new THREE.PerspectiveCamera(65,1,.1,200);sc.fog=new THREE.Fog(0x17030c,25,85);
+const geo=new THREE.PlaneGeometry(110,100,70,64);geo.rotateX(-Math.PI/2);
+const p=geo.attributes.position,col=new Float32Array(p.count*3);geo.setAttribute('color',new THREE.BufferAttribute(col,3));
+const look={vertexColors:true,transparent:true,blending:THREE.AdditiveBlending,depthWrite:false};
+const lines=new THREE.Mesh(geo,new THREE.MeshBasicMaterial({...look,wireframe:true,opacity:.35})),dots=new THREE.Points(geo,new THREE.PointsMaterial({...look,size:.28}));
+[lines,dots].forEach(m=>{m.position.set(0,-7,-40);sc.add(m)});
+const low=new THREE.Color(0x8a1248),high=new THREE.Color(0xffd27a),c=new THREE.Color(),ripples=[];
+const ray=new THREE.Raycaster(),floor=new THREE.Plane(new THREE.Vector3(0,1,0),7),hit=new THREE.Vector3();
+addEventListener('pointerdown',e=>{if(e.target.closest('a,button,summary'))return;ray.setFromCamera({x:e.clientX/innerWidth*2-1,y:1-e.clientY/innerHeight*2},cam);
+  if(!ray.ray.intersectPlane(floor,hit))hit.set((e.clientX/innerWidth-.5)*30,-7,-20);ripples.push({x:hit.x,z:hit.z+40,t:performance.now()});if(ripples.length>5)ripples.shift()});
+let flow=0;
 function frame(t){
-  v+=(.12-v)*.035;
-  for(const m of towers){m.position.z+=v;if(m.position.z>6)m.position.z-=116}
-  floor.position.z=(floor.position.z+v)%(220/70);
-  dials.forEach((d,k)=>{d.rotation.z+=(k?-1:1)*(.004+v*.02);d.rotation.y=Math.sin(t/2200+k*3)*.6;d.position.y=1.5+Math.sin(t/1500+k*2)*.6});
-  beams.forEach((m,k)=>m.material.opacity=.35+.25*Math.sin(t/500+k*2));
-  for(let n=0;n<N;n++){const u=(n/N+t/22000)%1;pos[n*3]=(u-.5)*44;pos[n*3+1]=Math.sin(u*14+t/900+n%5)*1.6+(n%7-3)*.18-.5;pos[n*3+2]=-14+Math.cos(u*9+n%11)*4}
-  geo.attributes.position.needsUpdate=true;
-  cam.position.x+=(px*3-cam.position.x)*.04;cam.position.y+=(-py*2-cam.position.y)*.04;cam.lookAt(0,0,-30);
-  cam.fov=68+Math.min(v,1.6)*14;cam.updateProjectionMatrix();R.render(sc,cam);
+  v+=(.12-v)*.035;flow+=v*.35;const now=performance.now();
+  for(let n=0;n<p.count;n++){const x=p.getX(n),z=p.getZ(n);
+    let y=Math.sin(x*.17+t/1300)*1.6+Math.sin(z*.22+flow)*1.4+Math.sin((x+z)*.09-t/1900)*2;
+    y+=Math.pow(Math.abs(x)/55,2)*11;
+    for(const r of ripples){const age=(now-r.t)/1000,d=Math.hypot(x-r.x,z-r.z),w=d-age*18;if(age<2.5&&Math.abs(w)<5)y+=Math.cos(w*.9)*3*(1-age/2.5)*(1-Math.abs(w)/5)}
+    p.setY(n,y);c.copy(low).lerp(high,Math.max(0,Math.min(1,(y+2)/9))).toArray(col,n*3)}
+  p.needsUpdate=true;geo.attributes.color.needsUpdate=true;
+  cam.position.x+=(px*6-cam.position.x)*.04;cam.position.y+=(2-py*4-cam.position.y)*.04;cam.lookAt(0,-2,-30);
+  cam.fov=65+Math.min(v,2)*9;cam.updateProjectionMatrix();R.render(sc,cam);
   if(!still)requestAnimationFrame(frame);
 }
 const fit=()=>{R.setSize(innerWidth,innerHeight,false);cam.aspect=innerWidth/innerHeight;cam.updateProjectionMatrix();if(still)frame(0)};
@@ -174,5 +188,103 @@ h1{background:linear-gradient(100deg,#fff 30%,#ff8a6a 50%,#fff 70%) 0/250% 100%;
 @keyframes shine{to{background-position:-250% 0}}
 .k{backdrop-filter:blur(6px);background:linear-gradient(145deg,#6a0f1ccc,#1b0306cc)}
 @media(prefers-reduced-motion:reduce){h1{animation:none}}
+</style>
+<style>
+nav,footer{border-color:#f5cd7266;background:linear-gradient(90deg,#14020cee,#2b0618ee,#14020cee)}
+nav a,footer button{background:linear-gradient(135deg,#3a0a1e,#1a0310);color:#fbe9c4}
+nav a[aria-current],.cta{background:linear-gradient(110deg,#b8862f,#ffe9ad 45%,#c9973c);color:#2a0712}
+h1{background-image:linear-gradient(100deg,#f5cd72 25%,#fffaf0 45%,#d9a441 60%,#ff6b7d 80%,#f5cd72)}
+#num{color:#f5cd72}
+a{color:#ffd98a}
+section.on{border-left-color:#f5cd72}
+.k{border-color:#f5cd7277;box-shadow:5px 6px 0 #5a1030,0 0 18px #f5cd7222}
+.k b{color:#ffe4a6}
+</style>
+<canvas id="globe" aria-hidden="true" style="position:fixed;inset:0;width:100%;height:100%;z-index:20;display:none"></canvas>
+<script>
+(()=>{
+if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+const D=[-73,-51,-74,-49,-71,-49,-72,-46,-69,-46,168,-46,-70,-44,-67,-44,170,-44,-71,-42,-68,-42,147,-42,173,-42,-72,-39,-69,-39,-65,-39,-62,-39,176,-39,-72,-37,-69,-37,-66,-37,-63,-37,-60,-37,-57,-37,141,-37,144,-37,147,-37,150,-37,-69,-34,-67,-34,-64,-34,-61,-34,-58,-34,-55,-34,21,-34,117,-34,140,-34,143,-34,146,-34,149,-34,-70,-32,-67,-32,-64,-32,-61,-32,-58,-32,-55,-32,-53,-32,21,-32,24,-32,27,-32,117,-32,120,-32,123,-32,126,-32,134,-32,137,-32,140,-32,143,-32,145,-32,148,-32,151,-32,-70,-30,-67,-30,-64,-30,-61,-30,-59,-30,-56,-30,-53,-30,-50,-30,19,-30,21,-30,24,-30,27,-30,30,-30,115,-30,118,-30,121,-30,124,-30,126,-30,129,-30,132,-30,135,-30,137,-30,140,-30,143,-30,146,-30,148,-30,151,-30,-69,-27,-67,-27,-64,-27,-61,-27,-59,-27,-56,-27,-53,-27,-50,-27,17,-27,20,-27,22,-27,25,-27,28,-27,30,-27,114,-27,117,-27,120,-27,122,-27,125,-27,128,-27,130,-27,133,-27,136,-27,138,-27,141,-27,144,-27,147,-27,149,-27,152,-27,-69,-25,-66,-25,-64,-25,-61,-25,-58,-25,-56,-25,-53,-25,-50,-25,-48,-25,16,-25,18,-25,21,-25,24,-25,26,-25,29,-25,32,-25,34,-25,45,-25,116,-25,119,-25,121,-25,124,-25,127,-25,129,-25,132,-25,135,-25,137,-25,140,-25,143,-25,145,-25,148,-25,150,-25,-68,-22,-66,-22,-63,-22,-61,-22,-58,-22,-55,-22,-53,-22,-50,-22,-48,-22,-45,-22,-42,-22,15,-22,17,-22,20,-22,22,-22,25,-22,28,-22,30,-22,33,-22,35,-22,46,-22,116,-22,119,-22,121,-22,124,-22,126,-22,129,-22,132,-22,134,-22,137,-22,139,-22,142,-22,144,-22,147,-22,150,-22,-68,-20,-65,-20,-63,-20,-60,-20,-57,-20,-55,-20,-52,-20,-50,-20,-47,-20,-45,-20,-42,-20,14,-20,17,-20,19,-20,22,-20,24,-20,27,-20,29,-20,32,-20,35,-20,45,-20,47,-20,121,-20,124,-20,126,-20,129,-20,132,-20,134,-20,137,-20,139,-20,142,-20,144,-20,147,-20,-69,-18,-67,-18,-64,-18,-62,-18,-59,-18,-57,-18,-54,-18,-52,-18,-49,-18,-47,-18,-44,-18,-42,-18,14,-18,16,-18,19,-18,21,-18,24,-18,26,-18,29,-18,32,-18,34,-18,37,-18,44,-18,47,-18,49,-18,125,-18,127,-18,130,-18,132,-18,135,-18,137,-18,140,-18,142,-18,145,-18,178,-18,-73,-15,-71,-15,-68,-15,-66,-15,-63,-15,-61,-15,-58,-15,-56,-15,-53,-15,-51,-15,-48,-15,-46,-15,-43,-15,-41,-15,14,-15,16,-15,19,-15,21,-15,24,-15,26,-15,29,-15,31,-15,34,-15,36,-15,39,-15,49,-15,126,-15,128,-15,131,-15,133,-15,143,-15,-77,-13,-74,-13,-72,-13,-69,-13,-67,-13,-64,-13,-62,-13,-59,-13,-57,-13,-54,-13,-52,-13,-50,-13,-47,-13,-45,-13,-42,-13,-40,-13,14,-13,17,-13,19,-13,22,-13,24,-13,27,-13,29,-13,32,-13,34,-13,37,-13,39,-13,49,-13,133,-13,135,-13,142,-13,-78,-10,-75,-10,-73,-10,-70,-10,-68,-10,-65,-10,-63,-10,-60,-10,-58,-10,-56,-10,-53,-10,-51,-10,-48,-10,-46,-10,-43,-10,-41,-10,-38,-10,15,-10,18,-10,20,-10,23,-10,25,-10,27,-10,30,-10,32,-10,35,-10,37,-10,40,-10,162,-10,-78,-8,-76,-8,-73,-8,-71,-8,-69,-8,-66,-8,-64,-8,-61,-8,-59,-8,-56,-8,-54,-8,-52,-8,-49,-8,-47,-8,-44,-8,-42,-8,-39,-8,-37,-8,14,-8,16,-8,19,-8,21,-8,24,-8,26,-8,28,-8,31,-8,33,-8,36,-8,38,-8,111,-8,113,-8,140,-8,142,-8,147,-8,159,-8,-79,-6,-76,-6,-74,-6,-71,-6,-69,-6,-67,-6,-64,-6,-62,-6,-59,-6,-57,-6,-55,-6,-52,-6,-50,-6,-47,-6,-45,-6,-43,-6,-40,-6,-38,-6,-35,-6,13,-6,15,-6,18,-6,20,-6,23,-6,25,-6,27,-6,30,-6,32,-6,35,-6,37,-6,105,-6,138,-6,141,-6,143,-6,146,-6,150,-6,-79,-3,-77,-3,-74,-3,-72,-3,-69,-3,-67,-3,-65,-3,-62,-3,-60,-3,-57,-3,-55,-3,-53,-3,-50,-3,-48,-3,-45,-3,-43,-3,-41,-3,12,-3,15,-3,17,-3,20,-3,22,-3,24,-3,27,-3,29,-3,32,-3,34,-3,36,-3,39,-3,104,-3,106,-3,116,-3,130,-3,135,-3,137,-3,140,-3,142,-3,152,-3,-79,-1,-77,-1,-74,-1,-72,-1,-70,-1,-67,-1,-65,-1,-62,-1,-60,-1,-58,-1,-55,-1,-53,-1,-50,-1,-48,-1,10,-1,12,-1,14,-1,17,-1,19,-1,22,-1,24,-1,26,-1,29,-1,31,-1,34,-1,36,-1,38,-1,41,-1,101,-1,103,-1,110,-1,113,-1,115,-1,120,-1,122,-1,132,-1,-77,2,-74,2,-72,2,-70,2,-67,2,-65,2,-62,2,-60,2,-58,2,-55,2,-53,2,-50,2,10,2,12,2,14,2,17,2,19,2,22,2,24,2,26,2,29,2,31,2,34,2,36,2,38,2,41,2,43,2,101,2,103,2,111,2,113,2,115,2,118,2,-77,4,-74,4,-72,4,-69,4,-67,4,-65,4,-62,4,-60,4,-57,4,-55,4,-52,4,10,4,12,4,15,4,17,4,20,4,22,4,24,4,27,4,29,4,32,4,34,4,37,4,39,4,41,4,44,4,46,4,97,4,101,4,116,4,-76,6,-74,6,-71,6,-69,6,-66,6,-64,6,-62,6,-59,6,-11,6,-9,6,-6,6,-4,6,-1,6,1,6,4,6,6,6,8,6,11,6,13,6,16,6,18,6,20,6,23,6,25,6,28,6,30,6,33,6,35,6,37,6,40,6,42,6,45,6,47,6,81,6,100,6,117,6,124,6,-83,9,-80,9,-78,9,-76,9,-73,9,-71,9,-68,9,-66,9,-63,9,-61,9,-12,9,-10,9,-8,9,-5,9,-3,9,0,9,2,9,5,9,7,9,9,9,12,9,14,9,17,9,19,9,22,9,24,9,26,9,29,9,31,9,34,9,36,9,39,9,41,9,43,9,46,9,48,9,77,9,99,9,126,9,-85,11,-72,11,-70,11,-14,11,-11,11,-9,11,-6,11,-4,11,-1,11,1,11,3,11,6,11,8,11,11,11,13,11,16,11,18,11,21,11,23,11,26,11,28,11,30,11,33,11,35,11,38,11,40,11,43,11,50,11,77,11,79,11,99,11,104,11,106,11,-89,14,-86,14,-84,14,-15,14,-12,14,-10,14,-7,14,-5,14,-2,14,0,14,3,14,5,14,8,14,10,14,13,14,15,14,18,14,20,14,22,14,25,14,27,14,30,14,32,14,35,14,37,14,40,14,45,14,47,14,77,14,79,14,99,14,101,14,104,14,106,14,109,14,124,14,-93,16,-90,16,-15,16,-13,16,-10,16,-8,16,-5,16,-3,16,0,16,2,16,5,16,7,16,10,16,12,16,15,16,17,16,20,16,22,16,25,16,27,16,30,16,32,16,35,16,37,16,45,16,47,16,50,16,52,16,75,16,77,16,80,16,95,16,100,16,102,16,105,16,107,16,-102,18,-99,18,-97,18,-91,18,-89,18,-74,18,-71,18,-69,18,-66,18,-16,18,-13,18,-11,18,-8,18,-5,18,-3,18,0,18,2,18,5,18,7,18,10,18,12,18,15,18,17,18,20,18,22,18,25,18,27,18,30,18,32,18,35,18,38,18,43,18,45,18,48,18,50,18,53,18,55,18,75,18,78,18,81,18,83,18,96,18,98,18,101,18,103,18,106,18,121,18,-103,21,-100,21,-98,21,-90,21,-88,21,-77,21,-16,21,-13,21,-11,21,-8,21,-5,21,-3,21,0,21,2,21,5,21,7,21,10,21,13,21,15,21,18,21,20,21,23,21,25,21,28,21,31,21,33,21,36,21,41,21,43,21,46,21,48,21,51,21,54,21,56,21,74,21,77,21,79,21,82,21,84,21,87,21,95,21,97,21,100,21,102,21,105,21,110,21,-109,23,-104,23,-102,23,-99,23,-15,23,-13,23,-10,23,-8,23,-5,23,-2,23,0,23,3,23,5,23,8,23,11,23,13,23,16,23,18,23,21,23,24,23,26,23,29,23,32,23,34,23,39,23,42,23,45,23,47,23,50,23,52,23,55,23,58,23,71,23,73,23,76,23,79,23,81,23,84,23,86,23,89,23,92,23,94,23,97,23,99,23,102,23,105,23,107,23,110,23,112,23,115,23,120,23,-108,26,-105,26,-103,26,-100,26,-98,26,-12,26,-10,26,-7,26,-4,26,-2,26,1,26,4,26,6,26,9,26,12,26,14,26,17,26,20,26,22,26,25,26,28,26,30,26,33,26,38,26,41,26,44,26,46,26,49,26,52,26,60,26,62,26,65,26,67,26,70,26,73,26,75,26,78,26,81,26,83,26,86,26,89,26,91,26,94,26,97,26,99,26,102,26,105,26,107,26,110,26,113,26,115,26,118,26,-109,28,-107,28,-104,28,-101,28,-98,28,-82,28,-11,28,-9,28,-6,28,-3,28,-1,28,2,28,5,28,8,28,10,28,13,28,16,28,18,28,21,28,24,28,27,28,29,28,32,28,37,28,40,28,43,28,46,28,48,28,54,28,56,28,59,28,62,28,65,28,67,28,70,28,73,28,76,28,78,28,81,28,84,28,86,28,89,28,92,28,95,28,97,28,100,28,103,28,105,28,108,28,111,28,114,28,116,28,119,28,-116,30,-110,30,-108,30,-105,30,-102,30,-99,30,-97,30,-94,30,-91,30,-88,30,-85,30,-83,30,-7,30,-5,30,-2,30,1,30,4,30,6,30,9,30,12,30,15,30,18,30,20,30,23,30,26,30,29,30,31,30,34,30,37,30,40,30,43,30,45,30,48,30,51,30,54,30,57,30,59,30,62,30,65,30,68,30,70,30,73,30,76,30,79,30,82,30,84,30,87,30,90,30,93,30,95,30,98,30,101,30,104,30,107,30,109,30,112,30,115,30,118,30,121,30,-117,33,-114,33,-111,33,-109,33,-106,33,-103,33,-100,33,-97,33,-94,33,-91,33,-89,33,-86,33,-83,33,-80,33,-9,33,-6,33,-3,33,0,33,3,33,6,33,8,33,11,33,37,33,40,33,43,33,46,33,48,33,51,33,54,33,57,33,60,33,63,33,66,33,68,33,71,33,74,33,77,33,80,33,83,33,86,33,88,33,91,33,94,33,97,33,100,33,103,33,106,33,108,33,111,33,114,33,117,33,120,33,131,33,-118,35,-115,35,-112,35,-110,35,-107,35,-104,35,-101,35,-98,35,-95,35,-92,35,-89,35,-86,35,-83,35,-80,35,-77,35,-4,35,-1,35,2,35,5,35,8,35,26,35,37,35,40,35,43,35,46,35,49,35,52,35,55,35,58,35,61,35,64,35,67,35,70,35,73,35,76,35,78,35,81,35,84,35,87,35,90,35,93,35,96,35,99,35,102,35,105,35,108,35,111,35,114,35,117,35,128,35,134,35,137,35,140,35,-122,38,-119,38,-116,38,-113,38,-110,38,-107,38,-104,38,-101,38,-98,38,-95,38,-92,38,-89,38,-86,38,-83,38,-80,38,-77,38,-7,38,-4,38,-1,38,14,38,23,38,29,38,32,38,35,38,38,38,41,38,44,38,47,38,56,38,59,38,62,38,65,38,68,38,71,38,74,38,77,38,81,38,84,38,87,38,90,38,93,38,96,38,99,38,102,38,105,38,108,38,111,38,114,38,117,38,129,38,-124,40,-120,40,-117,40,-114,40,-111,40,-108,40,-105,40,-102,40,-99,40,-95,40,-92,40,-89,40,-86,40,-83,40,-80,40,-77,40,-8,40,-5,40,-1,40,21,40,24,40,30,40,33,40,36,40,39,40,42,40,46,40,49,40,55,40,58,40,61,40,64,40,68,40,71,40,74,40,77,40,80,40,83,40,86,40,89,40,93,40,96,40,99,40,102,40,105,40,108,40,111,40,114,40,118,40,124,40,127,40,-121,42,-118,42,-115,42,-112,42,-108,42,-105,42,-102,42,-99,42,-95,42,-92,42,-89,42,-86,42,-82,42,-79,42,-76,42,-73,42,-8,42,-4,42,-1,42,2,42,12,42,22,42,25,42,44,42,48,42,54,42,57,42,61,42,64,42,67,42,70,42,74,42,77,42,80,42,83,42,87,42,90,42,93,42,96,42,100,42,103,42,106,42,109,42,113,42,116,42,119,42,122,42,126,42,129,42,-123,45,-119,45,-116,45,-112,45,-109,45,-106,45,-102,45,-99,45,-95,45,-92,45,-89,45,-85,45,-82,45,-79,45,-75,45,-72,45,-68,45,-65,45,-1,45,3,45,6,45,9,45,16,45,20,45,23,45,26,45,40,45,43,45,47,45,53,45,57,45,60,45,64,45,67,45,70,45,74,45,77,45,80,45,84,45,87,45,91,45,94,45,97,45,101,45,104,45,107,45,111,45,114,45,118,45,121,45,124,45,128,45,131,45,135,45,-123,47,-120,47,-116,47,-113,47,-109,47,-106,47,-102,47,-99,47,-95,47,-92,47,-88,47,-85,47,-81,47,-78,47,-74,47,-67,47,-53,47,0,47,4,47,7,47,11,47,14,47,18,47,21,47,25,47,28,47,32,47,35,47,43,47,46,47,50,47,53,47,57,47,60,47,64,47,67,47,71,47,74,47,78,47,81,47,85,47,88,47,92,47,96,47,99,47,103,47,106,47,110,47,113,47,117,47,120,47,124,47,127,47,131,47,134,47,138,47,-121,50,-117,50,-113,50,-110,50,-106,50,-102,50,-99,50,-95,50,-91,50,-87,50,-84,50,-80,50,-76,50,-73,50,-69,50,-58,50,1,50,5,50,9,50,13,50,16,50,20,50,24,50,27,50,31,50,35,50,38,50,42,50,46,50,50,50,53,50,57,50,61,50,64,50,68,50,72,50,76,50,79,50,83,50,87,50,90,50,94,50,98,50,101,50,105,50,109,50,113,50,116,50,120,50,124,50,127,50,131,50,135,50,138,50,142,50,-125,52,-122,52,-118,52,-114,52,-110,52,-106,52,-102,52,-98,52,-94,52,-90,52,-86,52,-83,52,-79,52,-75,52,-71,52,-67,52,-63,52,-59,52,-8,52,-5,52,-1,52,7,52,11,52,15,52,19,52,23,52,27,52,31,52,34,52,38,52,42,52,46,52,50,52,54,52,58,52,62,52,66,52,69,52,73,52,77,52,81,52,85,52,89,52,93,52,97,52,101,52,105,52,108,52,112,52,116,52,120,52,124,52,128,52,132,52,136,52,140,52,-126,54,-122,54,-118,54,-114,54,-110,54,-106,54,-102,54,-98,54,-93,54,-89,54,-85,54,-77,54,-73,54,-69,54,-65,54,-60,54,-7,54,-3,54,10,54,18,54,22,54,26,54,30,54,34,54,39,54,43,54,47,54,51,54,55,54,59,54,63,54,67,54,71,54,76,54,80,54,84,54,88,54,92,54,96,54,100,54,104,54,109,54,113,54,117,54,121,54,125,54,129,54,133,54,158,54,-158,57,-132,57,-127,57,-123,57,-119,57,-114,57,-110,57,-105,57,-101,57,-97,57,-92,57,-75,57,-70,57,-66,57,-62,57,-5,57,8,57,13,57,22,57,26,57,30,57,35,57,39,57,44,57,48,57,52,57,57,57,61,57,65,57,70,57,74,57,79,57,83,57,87,57,92,57,96,57,101,57,105,57,109,57,114,57,118,57,122,57,127,57,131,57,136,57,157,57,162,57,-161,59,-157,59,-138,59,-133,59,-128,59,-124,59,-119,59,-114,59,-110,59,-105,59,-100,59,-96,59,-77,59,-72,59,7,59,12,59,17,59,26,59,31,59,36,59,40,59,45,59,50,59,54,59,59,59,64,59,68,59,73,59,78,59,82,59,87,59,92,59,97,59,101,59,106,59,111,59,115,59,120,59,125,59,129,59,134,59,139,59,143,59,148,59,153,59,162,59,-165,62,-160,62,-155,62,-150,62,-145,62,-140,62,-135,62,-130,62,-124,62,-119,62,-114,62,-109,62,-104,62,-99,62,-94,62,-74,62,-49,62,-44,62,7,62,12,62,17,62,22,62,27,62,32,62,37,62,42,62,47,62,52,62,57,62,62,62,67,62,72,62,77,62,82,62,87,62,92,62,98,62,103,62,108,62,113,62,118,62,123,62,128,62,133,62,138,62,143,62,148,62,153,62,168,62,173,62,-158,64,-153,64,-147,64,-142,64,-136,64,-131,64,-125,64,-120,64,-114,64,-109,64,-103,64,-98,64,-92,64,-71,64,-49,64,-43,64,-21,64,12,64,17,64,28,64,34,64,39,64,44,64,50,64,55,64,61,64,66,64,72,64,77,64,83,64,88,64,94,64,99,64,105,64,110,64,116,64,121,64,127,64,132,64,138,64,143,64,148,64,154,64,159,64,165,64,170,64,176,64,-180,66,-174,66,-162,66,-156,66,-150,66,-144,66,-138,66,-132,66,-126,66,-120,66,-114,66,-108,66,-102,66,-96,66,-90,66,-84,66,-72,66,-66,66,-48,66,-42,66,-36,66,18,66,24,66,30,66,48,66,54,66,60,66,66,66,78,66,84,66,90,66,96,66,102,66,108,66,114,66,120,66,126,66,132,66,138,66,144,66,150,66,156,66,162,66,168,66,174,66,180,66,-180,69,-160,69,-153,69,-147,69,-140,69,-134,69,-127,69,-120,69,-94,69,-74,69,-47,69,-41,69,-34,69,-27,69,19,69,26,69,32,69,59,69,66,69,72,69,79,69,85,69,92,69,99,69,105,69,112,69,119,69,125,69,132,69,139,69,145,69,152,69,158,69,165,69,172,69,178,69,-113,71,-106,71,-83,71,-76,71,-46,71,-39,71,-31,71,-24,71,81,71,88,71,96,71,103,71,110,71,118,71,125,71,133,71,140,71,148,71,-120,74,-95,74,-86,74,-78,74,-52,74,-44,74,-35,74,-27,74,84,74,92,74,101,74,109,74,118,74,143,74,-101,76,-91,76,-51,76,-41,76,-31,76,-21,76,98,76,108,76,-96,78,-85,78,-73,78,-61,78,-49,78,-37,78,-25,78,23,78],o=document.getElementById('globe'),g=o.getContext('2d'),rad=Math.PI/180;
+const P={india:['India',76.3,10],riga:['Riga, Latvia',24.1,56.95],munich:['Munich, Germany',11.58,48.14]};
+const where=()=>{const h=location.hash.slice(1);return ['about','languages','hobbies'].includes(h)?'india':h==='goals'?'munich':'riga'};
+const vec=(l,a)=>[Math.cos(a*rad)*Math.cos(l*rad),Math.cos(a*rad)*Math.sin(l*rad),Math.sin(a*rad)];
+const land=[];for(let n=0;n<D.length;n+=2)land.push(vec(D[n],D[n+1]));
+const slerp=(u,v,t)=>{const w=Math.acos(Math.min(1,u[0]*v[0]+u[1]*v[1]+u[2]*v[2]));if(w<.001)return v;return u.map((x,k)=>(x*Math.sin((1-t)*w)+v[k]*Math.sin(t*w))/Math.sin(w))};
+let at='india',run=0;
+function fly(to){
+  const A=P[at],B=P[to],a=vec(A[1],A[2]),b=vec(B[1],B[2]),same=at===to,id=++run,W=innerWidth,H=innerHeight,T=same?1100:2200;at=to;
+  o.width=W;o.height=H;o.style.display='block';let t0;
+  requestAnimationFrame(function step(t){
+    if(id!==run)return;t0??=t;const p=Math.max(0,Math.min(1,(t-t0)/T)),q=Math.max(0,Math.min(1,(p-.18)/.64)),e=q*q*(3-2*q);
+    const c=slerp(a,b,e),lon=Math.atan2(c[1],c[0]),lat=Math.asin(c[2]),R=Math.min(W,H)*.4*(1+(same?1:2.6)*Math.pow(2*p-1,4));
+    const sl=Math.sin(lon),cl=Math.cos(lon),sa=Math.sin(lat),ca=Math.cos(lat);
+    const pr=v=>{const x=v[0]*cl+v[1]*sl;return [W/2+R*(v[1]*cl-v[0]*sl),H/2-R*(v[2]*ca-x*sa),x*ca+v[2]*sa]};
+    o.style.opacity=Math.min(1,p*9,(1-p)*7);
+    g.fillStyle='#0d0109';g.fillRect(0,0,W,H);
+    const gr=g.createRadialGradient(W/2,H/2,R*.6,W/2,H/2,R*1.15);gr.addColorStop(0,'#3b0820');gr.addColorStop(.85,'#7a1230');gr.addColorStop(1,'transparent');
+    g.fillStyle=gr;g.beginPath();g.arc(W/2,H/2,R*1.15,0,7);g.fill();
+    const s=Math.max(2,R*.022);g.fillStyle='#f5cd72';
+    for(const v of land){const [x,y,z]=pr(v);if(z>0&&x>-9&&x<W+9&&y>-9&&y<H+9){g.globalAlpha=.25+.75*z;g.fillRect(x-s/2,y-s/2,s,s)}}
+    g.globalAlpha=1;
+    if(!same){g.strokeStyle='#fff6e0';g.lineWidth=2.5;g.beginPath();for(let n=0;n<=40;n++){const u=n/40*e,v=slerp(a,b,u),lift=1+.12*Math.sin(n/40*e*Math.PI),[x,y]=pr(v.map(k=>k*lift));n?g.lineTo(x,y):g.moveTo(x,y)}g.stroke()}
+    for(const [v,name] of [[a,A[0]],[b,B[0]]]){const [x,y,z]=pr(v);if(z<=0)continue;g.fillStyle='#ff3d55';g.beginPath();g.arc(x,y,6,0,7);g.fill();g.strokeStyle='#fff';g.lineWidth=1.5;g.beginPath();g.arc(x,y,10+(t/30%14),0,7);g.stroke()}
+    g.fillStyle='#fff6e0';g.textAlign='center';g.font='800 22px Unbounded, sans-serif';g.fillText((e<.5?A:B)[0],W/2,H*.86);
+    if(p<1)requestAnimationFrame(step);else o.style.display='none';
+  });
+}
+o.onclick=()=>{run++;o.style.display='none'};
+fly('riga');
+})();
+</script>
+<canvas id="fx" aria-hidden="true" style="position:fixed;inset:0;width:100%;height:100%;z-index:15;pointer-events:none"></canvas>
+<script>
+(()=>{
+if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+const c=document.getElementById('fx'),g=c.getContext('2d');let bits=[],rings=[],on=false;
+const fit=()=>{c.width=innerWidth;c.height=innerHeight};fit();addEventListener('resize',fit);
+const add=(x,y,n,p)=>{for(let k=0;k<n;k++){const a=Math.random()*7,s=Math.random()*p;bits.push({x,y,vx:Math.cos(a)*s,vy:Math.sin(a)*s,l:1,c:['#f5cd72','#ff3d55','#fff6e0'][k%3]})}if(!on){on=true;requestAnimationFrame(draw)}};
+function draw(){g.clearRect(0,0,c.width,c.height);
+  bits=bits.filter(b=>(b.l-=.025)>0);for(const b of bits){b.x+=b.vx;b.y+=b.vy;b.vy+=.08;g.globalAlpha=b.l;g.fillStyle=b.c;g.fillRect(b.x,b.y,5*b.l+1,5*b.l+1)}
+  rings=rings.filter(r=>(r.l-=.03)>0);for(const r of rings){g.globalAlpha=r.l;g.strokeStyle='#f5cd72';g.lineWidth=2;g.beginPath();g.arc(r.x,r.y,(1-r.l)*90,0,7);g.stroke()}
+  if(bits.length||rings.length)requestAnimationFrame(draw);else{on=false;g.clearRect(0,0,c.width,c.height)}}
+addEventListener('pointerdown',e=>{rings.push({x:e.clientX,y:e.clientY,l:1});add(e.clientX,e.clientY,26,6)});
+addEventListener('touchmove',e=>add(e.touches[0].clientX,e.touches[0].clientY,3,2),{passive:true});
+addEventListener('mousemove',e=>add(e.clientX,e.clientY,1,1));
+document.querySelectorAll('.k').forEach(k=>k.addEventListener('click',()=>k.animate([{transform:'rotateY(0)'},{transform:'rotateY(360deg)'}],{duration:700,easing:'ease-out'})));
+const count=()=>document.querySelectorAll('.on [data-n]').forEach(b=>{let t0;requestAnimationFrame(function f(t){t0??=t;const p=Math.min(1,(t-t0)/1200);b.textContent=Math.round(b.dataset.n*p);if(p<1)requestAnimationFrame(f)})});
+addEventListener('hashchange',count);setTimeout(count,2300);
+})();
+</script>
+<style>
+h1{filter:drop-shadow(1px 1px 0 #8a1330) drop-shadow(2px 2px 0 #6a0c26) drop-shadow(3px 4px 0 #3a0414) drop-shadow(0 10px 12px #000)}
+section.on{transform:perspective(900px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg));transition:transform .25s}
+.cta,footer button{box-shadow:0 6px 0 #4a0718}
+.cta:active,footer button:active{transform:translateY(5px);box-shadow:0 1px 0 #4a0718}
+footer button,.cta{clip-path:none;transition:transform .1s,box-shadow .1s}
+</style>
+<script>
+if(!matchMedia('(prefers-reduced-motion: reduce)').matches){
+  const r=document.documentElement.style;
+  const lean=(x,y)=>{r.setProperty('--ry',(x/innerWidth-.5)*12+'deg');r.setProperty('--rx',(.5-y/innerHeight)*8+'deg')};
+  addEventListener('pointerdown',e=>lean(e.clientX,e.clientY));
+  addEventListener('mousemove',e=>lean(e.clientX,e.clientY));
+  addEventListener('touchmove',e=>lean(e.touches[0].clientX,e.touches[0].clientY),{passive:true});
+  addEventListener('touchend',()=>{r.removeProperty('--rx');r.removeProperty('--ry')});
+}
+</script>
+<style>
+section.on:nth-of-type(6n+1){animation-name:e0}
+@keyframes e0{from{opacity:0;transform:rotateY(-70deg) translateZ(-200px)}}
+section.on:nth-of-type(6n+2){animation-name:e1}
+@keyframes e1{from{opacity:0;transform:rotateX(80deg) translateY(4rem)}}
+section.on:nth-of-type(6n+3){animation-name:e2}
+@keyframes e2{from{opacity:0;transform:translateZ(-700px)}}
+section.on:nth-of-type(6n+4){animation-name:e3}
+@keyframes e3{from{opacity:0;transform:rotateY(70deg) translateX(5rem)}}
+section.on:nth-of-type(6n+5){animation-name:e4}
+@keyframes e4{from{opacity:0;transform:rotateZ(-18deg) scale(.4)}}
+section.on:nth-of-type(6n+6){animation-name:e5}
+@keyframes e5{from{opacity:0;transform:rotateX(-75deg) translateZ(150px)}}
+@media(prefers-reduced-motion:reduce){section.on:nth-of-type(n){animation:none}}
 </style>
 </body></html>
