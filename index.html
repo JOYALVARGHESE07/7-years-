@@ -1,203 +1,178 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Joyal Varghese — Profile</title>
+<title>Joyal Varghese, portfolio</title>
+<meta name="claude:search" content="A personal portfolio page for Joyal Varghese. A field of glowing blocks spells his initials and scatters when touched, across 18 pages about his projects, skills, certificates, work and contacts. Dark red look, with 3D blocks that change shape on each page.">
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;800&family=Manrope:wght@400;700&display=swap" rel="stylesheet">
 <style>
-:root{--bg:#fbfaf7;--bg2:#eceae4;--ink:#1d1d1f;--mute:#6e6e73;--gold:#b8892b;--gold2:#e6c673;--silver:#c9ccd1;--card:rgba(255,255,255,.75);--line:rgba(0,0,0,.08);box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);color-scheme:light}
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#111112;--bg2:#1c1c1e;--ink:#f5f5f7;--mute:#a1a1a6;--gold:#e0b657;--gold2:#f3dc9a;--silver:#8e9096;--card:rgba(40,40,43,.75);--line:rgba(255,255,255,.1);color-scheme:dark}}
-:root[data-theme="dark"]{--bg:#111112;--bg2:#1c1c1e;--ink:#f5f5f7;--mute:#a1a1a6;--gold:#e0b657;--gold2:#f3dc9a;--silver:#8e9096;--card:rgba(40,40,43,.75);--line:rgba(255,255,255,.1);color-scheme:dark}
-*{box-sizing:border-box;margin:0}
-html{scroll-behavior:smooth;scroll-padding-top:72px}
-body{font-family:-apple-system,BlinkMacSystemFont,"SF Pro Display","Segoe UI","Noto Sans Tamil",Roboto,Helvetica,Arial,sans-serif;background:var(--bg);color:var(--ink);-webkit-font-smoothing:antialiased}
-section{max-width:900px;margin:0 auto;display:flex;flex-direction:column;align-items:flex-start;text-align:left;padding:56px 24px;position:relative;border-bottom:1px solid var(--line)}
-#p0{align-items:center;text-align:center;min-height:80vh;justify-content:center;border-bottom:0}
-.n,.ct,.glow,.sp{display:none!important}
-#nl{flex:1;min-width:0;display:flex;gap:4px;overflow-x:auto;scrollbar-width:none;align-items:center}#nl::-webkit-scrollbar{display:none}
-#nl a{white-space:nowrap;font-size:14px;font-weight:600;color:var(--mute);padding:8px 12px;border-radius:999px;cursor:pointer;transition:.25s}#nl a:hover{color:var(--ink)}#nl a.on{color:var(--ink);background:var(--card);box-shadow:inset 0 0 0 1px var(--gold2)}
-.cta{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;margin-top:28px}.cta .b{margin-top:0;cursor:pointer}.o2{background:var(--card);color:var(--ink);border:1px solid var(--line)}
-.mq{width:100%;overflow:hidden;margin-top:36px;-webkit-mask-image:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent);mask-image:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent)}
-.mq div{display:flex;gap:10px;width:max-content;animation:mq 24s linear infinite}.mq:hover div{animation-play-state:paused}
-.mq span{padding:8px 16px;border:1px solid var(--line);border-top:2px solid var(--gold2);border-radius:999px;background:var(--card);font-size:14px;font-weight:600;white-space:nowrap}
-@keyframes mq{to{transform:translateX(-50%)}}
-.cert{padding:0;overflow:hidden;text-align:left}.cert img{width:100%;height:150px;object-fit:cover;object-position:top;display:block;background:#fff}.cert span{display:block;padding:12px 16px 4px}.cert small{padding:0 16px 14px;margin-top:0}
-.ph{height:150px;background:repeating-linear-gradient(45deg,var(--bg2),var(--bg2) 10px,var(--bg) 10px,var(--bg) 20px);display:grid;place-items:center;color:var(--gold);font-size:36px;font-weight:300}.ph::after{content:"+"}.blank{border-style:dashed}
-.pill{margin-top:18px;padding:6px 14px;border-radius:999px;border:1px solid var(--gold2);color:var(--gold);font-weight:600;font-size:14px}
-#lbx{position:fixed;inset:0;background:rgba(10,10,12,.94);z-index:40;display:none;overflow:auto;padding:72px 14px 30px;text-align:center;-webkit-overflow-scrolling:touch}#lbx.o{display:block}
-#lx{position:fixed;top:calc(14px + env(safe-area-inset-top,0px));right:16px;width:42px;height:42px;border-radius:50%;border:0;background:linear-gradient(135deg,var(--gold2),var(--gold));color:#1d1d1f;font-size:18px;font-weight:700;cursor:pointer;z-index:41}
-#lc{color:#fff;font-weight:600;font-size:18px;margin-bottom:14px}#li{width:100%;max-width:1100px;border-radius:12px;background:#fff;cursor:zoom-in}#li.z{max-width:none;width:230%;cursor:zoom-out}
-#up{position:fixed;right:16px;bottom:calc(18px + env(safe-area-inset-bottom,0px));width:44px;height:44px;border-radius:50%;border:0;background:linear-gradient(135deg,var(--gold2),var(--gold));color:#1d1d1f;font-size:20px;font-weight:700;cursor:pointer;opacity:0;pointer-events:none;transition:opacity .3s,transform .2s;z-index:9;box-shadow:0 8px 24px rgba(184,137,43,.35)}#up:hover{transform:translateY(-3px)}
-section>*{opacity:0;transform:translateY(24px);transition:opacity .7s,transform .7s}
-section.in>*{opacity:1;transform:none}
-section.in>*:nth-child(2){transition-delay:.1s}section.in>*:nth-child(3){transition-delay:.2s}section.in>*:nth-child(4){transition-delay:.3s}section.in>*:nth-child(5){transition-delay:.4s}
-.k{font-size:13px;letter-spacing:.2em;text-transform:uppercase;color:var(--gold);font-weight:600;margin-bottom:18px}
-h1,h2{font-weight:700;letter-spacing:-.03em;line-height:1.12;background:linear-gradient(120deg,var(--ink) 30%,var(--silver) 50%,var(--gold) 70%,var(--ink));-webkit-background-clip:text;background-clip:text;color:transparent;max-width:900px;padding-bottom:.08em}
-h1{font-size:clamp(46px,11vw,108px)}h2{font-size:clamp(34px,7vw,64px)}
-.p{font-size:clamp(17px,2.6vw,23px);color:var(--mute);max-width:620px;margin-top:20px;line-height:1.55}
-.g{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:14px;margin-top:34px;width:100%;max-width:860px}
-.c{background:var(--card);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border:1px solid var(--line);border-top:2px solid var(--gold2);border-radius:22px;padding:20px 16px;font-size:17px;font-weight:600;box-shadow:0 10px 30px rgba(0,0,0,.06);cursor:pointer;user-select:none;transition:transform .25s,box-shadow .25s}
-.c:hover{transform:translateY(-5px) scale(1.02);box-shadow:0 18px 40px rgba(184,137,43,.22)}
-.c:active{transform:scale(.97)}
-.c small{display:block;margin-top:6px;font-weight:400;font-size:14px;color:var(--mute)}
-.c .d{display:none;margin-top:10px;font-size:14px;font-weight:500;color:var(--gold);line-height:1.4}
-.c.open .d{display:block}
-.c.open{border-top-color:var(--gold);transform:scale(1.03)}
-.ring{width:96px;height:96px;border-radius:50%;margin-bottom:26px;display:grid;place-items:center;font-size:34px;font-weight:700;color:#fff;background:linear-gradient(135deg,var(--gold2),var(--gold) 45%,var(--silver));box-shadow:0 12px 40px rgba(184,137,43,.35);animation:fl 4s ease-in-out infinite}
-@keyframes fl{50%{transform:translateY(-8px)}}
-.b{display:inline-block;margin-top:28px;padding:14px 28px;border-radius:999px;background:linear-gradient(135deg,var(--gold2),var(--gold));color:#1d1d1f;font-weight:600;text-decoration:none;font-size:17px;transition:transform .2s}
-.b:hover{transform:scale(1.06)}
-.n{position:fixed;right:12px;top:50%;transform:translateY(-50%);display:flex;flex-direction:column;gap:9px;z-index:5}
-.n i{width:7px;height:7px;border-radius:50%;background:var(--silver);opacity:.6;transition:.3s;cursor:pointer;display:block}
-.n i.on{background:var(--gold);opacity:1;transform:scale(1.6)}
-.ct{position:fixed;left:18px;bottom:calc(16px + env(safe-area-inset-bottom,0px));font-size:13px;color:var(--mute);z-index:5;letter-spacing:.1em}
-.bar{position:fixed;left:0;top:0;height:3px;width:0;background:linear-gradient(90deg,var(--silver),var(--gold));z-index:9;padding-top:0}
-.tb{position:sticky;top:0;display:flex;gap:8px;z-index:8;justify-content:flex-end;padding:10px 14px;background:var(--bg);border-bottom:1px solid var(--line)}
-.tb button,.tb select{border:1px solid var(--line);background:var(--card);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);color:var(--ink);border-radius:999px;padding:8px 14px;font-size:14px;font-weight:600;cursor:pointer;font-family:inherit}
-.tb button:hover{border-color:var(--gold)}
-.hint{position:absolute;bottom:28px;font-size:13px;color:var(--mute);letter-spacing:.15em;animation:fl 2s infinite}
-.toast{position:fixed;left:50%;bottom:70px;transform:translateX(-50%) translateY(20px);background:var(--ink);color:var(--bg);padding:10px 18px;border-radius:999px;font-size:14px;opacity:0;transition:.3s;z-index:20;pointer-events:none}
-.toast.s{opacity:1;transform:translateX(-50%)}
-.glow{position:fixed;width:420px;height:420px;border-radius:50%;pointer-events:none;background:radial-gradient(circle,rgba(230,198,115,.18),transparent 65%);transform:translate(-50%,-50%);z-index:1;left:50%;top:50%;transition:left .25s,top .25s}
-.sp{position:fixed;width:8px;height:8px;border-radius:50%;background:var(--gold2);pointer-events:none;z-index:30;transition:transform .7s,opacity .7s}
-.menu{position:fixed;inset:0;background:var(--bg);z-index:25;display:none;overflow:auto;padding:80px 24px;text-align:center}
-.menu.o{display:block}.menu a{display:block;padding:14px;font-size:22px;color:var(--ink);cursor:pointer}.menu a:hover{color:var(--gold)}
-.ct{cursor:pointer}
-.pr{width:132px;height:132px;border-radius:50%;background:conic-gradient(var(--gold) 0 var(--v),var(--silver) 0);display:grid;place-items:center;margin-top:28px;box-shadow:0 12px 40px rgba(184,137,43,.3)}
-.pr b{width:100px;height:100px;border-radius:50%;background:var(--bg);display:grid;place-items:center;font-size:26px;color:var(--gold)}
-.tm{font-size:32px;display:block;color:var(--gold);font-variant-numeric:tabular-nums;margin-bottom:6px}.num{font-size:46px;display:block;color:var(--gold);font-variant-numeric:tabular-nums}
-.sw{display:none!important}.sw i{width:20px;height:20px;border-radius:50%;cursor:pointer;border:2px solid var(--line);display:block;transition:transform .2s}.sw i:hover{transform:scale(1.25)}
+:root{color-scheme:dark;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+*{box-sizing:border-box}
+html,body{height:100%;margin:0;overflow:hidden}
+body{background:radial-gradient(circle at 50% 30%,#4a0710,#0c0103 70%);color:#ffeceb;font:400 1rem/1.6 Manrope,system-ui,sans-serif;display:flex;flex-direction:column}
+nav{display:flex;gap:.4rem;overflow-x:auto;padding:.7rem;flex:none}
+nav a,footer button{border:1px solid #ff3b4e88;border-radius:2rem;padding:.3rem .9rem;color:#ffeceb;background:#2a040a;text-decoration:none;white-space:nowrap;font:inherit;cursor:pointer}
+nav a[aria-current]{background:#e11d35}
+canvas{width:100%;height:42%;flex:none;touch-action:none;cursor:grab}
+main{flex:1;overflow:auto;width:100%;max-width:44rem;margin:auto;padding:0 1.25rem}
+section{display:none}section.on{display:block;animation:in .5s}
+@keyframes in{from{opacity:0;transform:translateY(1rem)}}
+h1{font:800 clamp(1.5rem,7vw,2.8rem)/1.15 Unbounded,system-ui,sans-serif;margin:.3rem 0 .8rem;text-shadow:0 0 1.2rem #ff2a40}
+a{color:#ff8a94}details{border-top:1px solid #ff3b4e55;padding:.7rem 0}summary{cursor:pointer}
+footer{display:flex;justify-content:space-between;align-items:center;padding:.6rem 1rem;flex:none}
+@media(prefers-reduced-motion:reduce){section.on{animation:none}}
+</style></head><body>
+<nav aria-label="Pages"><a href="#home">Home</a><a href="#about">About</a><a href="#languages">Languages</a><a href="#education">Education</a><a href="#skills">Skills</a><a href="#mindbridge">MindBridge</a><a href="#eco-house">Eco House</a><a href="#drone">Drone</a><a href="#swipe-up">Swipe Up</a><a href="#odin">Web path</a><a href="#certificates">Certificates</a><a href="#ibm">IBM AI</a><a href="#work">Work</a><a href="#journey">Journey</a><a href="#strengths">Strengths</a><a href="#hobbies">Hobbies</a><a href="#goals">Goals</a><a href="#contact">Contact</a></nav><canvas id="c" aria-hidden="true"></canvas><main><section id="p-home" data-s="JV"><h1>Joyal Varghese</h1><p>Software engineering student in Riga, from India. I build websites and Arduino projects, and I cook for a living.</p><p>Drag to turn the blocks. Tap to burst them.</p><div class="g"><div class="k"><b data-n="49">49</b><span>Odin lessons</span></div><div class="k"><b data-n="14">14</b><span>Odin projects</span></div><div class="k"><b data-n="11">11</b><span>IBM AI courses</span></div><div class="k"><b data-n="7">7</b><span>Languages</span></div></div></section><section id="p-about" data-s="ME"><h1>About me</h1><p>I’m interested in computers, technology and web development. I like finding out how websites and programs work.</p></section><section id="p-languages" data-s="Hi"><h1>Seven languages</h1><p>Tap a language to hear hello.</p><div class="g"><button class="k" data-h="Hello"><b>English</b><span></span></button><button class="k" data-h="നമസ്കാരം"><b>Malayalam</b><span></span></button><button class="k" data-h="வணக்கம்"><b>Tamil</b><span></span></button><button class="k" data-h="नमस्ते"><b>Hindi</b><span></span></button><button class="k" data-h="Hallo"><b>German</b><span>A little</span></button><button class="k" data-h="Ciao"><b>Italian</b><span>A little</span></button><button class="k" data-h="Sveiki"><b>Latvian</b><span>A little</span></button></div></section><section id="p-education" data-s="RNU"><h1>Education</h1><p>Information Systems / Professional Software Engineering at Riga Nordic University, Group 4230z.</p><div class="g"><div class="k"><b>6th</b><span>Semester</span></div><div class="k"><b>Feb 2028</b><span>Expected graduation</span></div></div></section><section id="p-skills" data-s="&lt;/>"><h1>Skills</h1><ul><li>HTML</li><li>CSS</li><li>JavaScript</li><li>Problem solving</li><li>Computer skills</li></ul><div class="g"><div class="k"><b>Arduino</b><span>Robotics work</span></div><div class="k"><b>Flutter</b><span>App development</span></div><div class="k"><b>GitHub</b><span>Where our code lives</span></div><div class="k"><b>Wokwi</b><span>Circuit simulations</span></div></div></section><section id="p-mindbridge" data-s="MB"><h1>MindBridge</h1><p>An anonymous wellbeing platform for university students. No accounts or names, just a random alias.</p><div class="g"><div class="k"><b>Check-in</b><span>Mood check-in and a breathing exercise</span></div><div class="k"><b>AI companion</b><span>Gentle listening at any time</span></div><div class="k"><b>Peer room</b><span>Chat with other students</span></div><div class="k"><b>Staff support</b><span>Private, anonymous one-to-one chat</span></div><div class="k"><b>Admin console</b><span>Inbox, alerts, moderation and mood analytics</span></div></div><p><a href="https://mindbridge-qd8d.onrender.com" target="_blank" rel="noopener">Open MindBridge</a></p></section><section id="p-eco-house" data-s="⌂"><h1>Smart Eco House</h1><p>An Arduino smart home project with Wokwi simulations, built with my Group 4230z teammates.</p></section><section id="p-drone" data-s="✣"><h1>Quadcopter drone simulation</h1><p>A team robotics project simulating a four-rotor drone.</p><p><a href="https://github.com/JOYALVARGHESE07/Robotics">View the Robotics repository</a></p></section><section id="p-swipe-up" data-s="⇧"><h1>Swipe Up</h1><p>A Flutter app idea: a vertical story reader where you read by swiping up.</p></section><section id="p-odin" data-s="JS"><h1>The Odin Project</h1><p>I’m following the Full Stack JavaScript path. Intermediate HTML and CSS and the JavaScript course are completed.</p><div class="g"><div class="k"><b>Intermediate HTML and CSS</b><span>20 lessons, 2 projects</span></div><div class="k"><b>JavaScript</b><span>29 lessons, 12 projects</span></div></div></section><section id="p-certificates" data-s="✓"><h1>Certificates</h1><details><summary>AWS Cloud Practitioner Essentials</summary><p>Completed 1 June 2026.</p></details><details><summary>Codecademy Java for Programmers</summary><p>Completed 30 May 2025.</p></details><details><summary>EASA A1/A3 drone training</summary><p>Online training proof, valid until 2 June 2030.</p></details></section><section id="p-ibm" data-s="AI"><h1>IBM AI courses</h1><p>I completed 11 free IBM SkillsBuild AI courses, including AI Fundamentals, and gave a class talk on what I learned.</p></section><section id="p-work" data-s="🍣"><h1>Work</h1><p>Cook at Sushi Factory, 2025 to now.</p><p>Before that, Kebab Factory, 2022 to 2025.</p></section><section id="p-journey" data-s="27"><h1>My journey</h1><p>My journey so far, and where it’s heading.</p><div class="g"><div class="k"><b>2022 to 2025</b><span>Kebab Factory, my first kitchen job</span></div><div class="k"><b>2025 to now</b><span>Sushi Factory, cook</span></div><div class="k"><b>2026</b><span>6th semester, Software Engineering</span></div><div class="k"><b>2027</b><span>Internship goal: Google</span></div><div class="k"><b>2028</b><span>Graduation, expected in February</span></div></div></section><section id="p-strengths" data-s="★"><h1>Strengths</h1><ul><li>Hardworking</li><li>Eager to learn</li><li>I try to finish work on time</li><li>I enjoy solving problems</li></ul></section><section id="p-hobbies" data-s="♫"><h1>Hobbies</h1><ul><li>Music and movies</li><li>Games</li><li>Travelling</li><li>Cooking</li><li>Learning new technology</li></ul></section><section id="p-goals" data-s="↑"><h1>Goals</h1><p>Short term: improve my programming and web development skills.</p><p>Long term: become a successful IT professional and build useful websites and apps.</p><p><b>Learn something new every day and never stop improving.</b></p><p>I’m aiming for Google’s Summer 2027 software internship in Munich.</p></section><section id="p-contact" data-s="@"><h1>Say hello</h1><p><a href="mailto:joyal4653@gmail.com">joyal4653@gmail.com</a></p><p><a href="https://www.instagram.com/mr_j_o_y_a_l_07" target="_blank" rel="noopener">Instagram</a></p><p><a href="https://wa.me/37126235998" target="_blank" rel="noopener">WhatsApp +371 26235998</a></p><p><a href="https://github.com/JOYALVARGHESE07">GitHub</a></p><p><a href="https://docs.google.com/presentation/d/1XBm_f-HZ9cLRC9m6mXAiTQudHmayMlkeXEZgbuWK1ks/edit?usp=sharing" target="_blank" rel="noopener">My HTML presentation</a></p><p>Riga, Latvia. Live time in my two homes:</p><div class="g"><div class="k"><b data-tz="Europe/Riga">--:--</b><span>Riga</span></div><div class="k"><b data-tz="Asia/Kolkata">--:--</b><span>India</span></div></div></section></main><footer><button id="prev">Back</button><span id="num" aria-live="polite"></span><button id="next">Next</button></footer><script>
+const c=document.getElementById('c'),x=c.getContext('2d'),S=[...document.querySelectorAll('section')],L=[...document.querySelectorAll('nav a')];
+const still=matchMedia('(prefers-reduced-motion: reduce)').matches,N=480;
+const pts=Array.from({length:N},()=>({x:(Math.random()-.5)*600,y:(Math.random()-.5)*600,z:(Math.random()-.5)*600,tx:0,ty:0,tz:0,vx:0,vy:0,vz:0}));
+let W,H,i=0,rx=0,ry=0,drag=null,moved=0,mx=-999,my=-999;
+function shape(t){
+  const o=document.createElement('canvas');o.width=300;o.height=200;const g=o.getContext('2d',{willReadFrequently:true});
+  g.font='900 150px Arial Black, Arial, sans-serif';const k=Math.min(1,280/g.measureText(t).width);
+  g.font='900 '+150*k+'px Arial Black, Arial, sans-serif';g.textAlign='center';g.textBaseline='middle';g.fillText(t,150,105);
+  const d=g.getImageData(0,0,300,200).data,a=[];
+  for(let y=0;y<200;y+=5)for(let X=0;X<300;X+=5)if(d[(y*300+X)*4+3]>128)a.push([X-150,y-100]);
+  if(!a.length)return;
+  pts.forEach((p,n)=>{const q=a[n*a.length/N|0];p.tx=q[0];p.ty=q[1];p.tz=(n%3-1)*14});
+}
+function size(){const d=devicePixelRatio||1;W=c.clientWidth;H=c.clientHeight;c.width=W*d;c.height=H*d;x.setTransform(d,0,0,d,0,0)}
+function burst(){for(const p of pts){p.vx+=(Math.random()-.5)*40;p.vy+=(Math.random()-.5)*40;p.vz+=(Math.random()-.5)*40}}
+function draw(t){
+  x.clearRect(0,0,W,H);x.globalCompositeOperation='lighter';
+  if(!drag){ry+=((still?0:Math.sin(t/1400)*.5)-ry)*.03;rx+=(0-rx)*.03}
+  const cy=Math.cos(ry),sy=Math.sin(ry),cx=Math.cos(rx),sx=Math.sin(rx),z0=Math.min(W/320,H/210);
+  for(const p of pts){
+    if(still){p.x=p.tx;p.y=p.ty;p.z=p.tz}else{
+      for(const a of ['x','y','z']){const v='v'+a;p[v]=(p[v]+(p['t'+a]-p[a])*.015)*.88;p[a]+=p[v]}}
+    const X=p.x*cy+p.z*sy,Z=p.z*cy-p.x*sy,Y=p.y*cx-Z*sx,D=p.y*sx+Z*cx,f=500/(500+D)*z0;
+    const u=W/2+X*f,v=H/2+Y*f,dx=u-mx,dy=v-my,r=Math.hypot(dx,dy);
+    if(r<60&&!still){p.vx+=dx/(r+1)*2;p.vy+=dy/(r+1)*2}
+    const s=Math.max(2,4.5*f);
+    x.fillStyle=r<90?'#ffb3a0':D<0?'#ff3348':'#a30f24';x.fillRect(u-s/2,v-s/2,s,s);
+  }
+  x.globalCompositeOperation='source-over';requestAnimationFrame(draw);
+}
+function go(n){location.hash=S[(n+S.length)%S.length].id.slice(2)}
+function show(){
+  i=Math.max(0,S.findIndex(s=>s.id==='p-'+location.hash.slice(1)));
+  S.forEach((s,n)=>s.classList.toggle('on',n===i));
+  L.forEach((a,n)=>n===i?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));
+  L[i].scrollIntoView({block:'nearest',inline:'center'});document.querySelector('main').scrollTop=0;
+  document.getElementById('num').textContent=(i+1)+' of '+S.length;shape(S[i].dataset.s);
+}
+c.onpointerdown=e=>{drag=[e.clientX,e.clientY];moved=0;c.setPointerCapture(e.pointerId)};
+c.onpointermove=e=>{const r=c.getBoundingClientRect();mx=e.clientX-r.left;my=e.clientY-r.top;
+  if(drag){const a=e.clientX-drag[0],b=e.clientY-drag[1];ry+=a*.01;rx-=b*.01;moved+=Math.abs(a)+Math.abs(b);drag=[e.clientX,e.clientY]}};
+c.onpointerup=()=>{if(moved<8)burst();drag=null;mx=my=-999};
+c.onpointercancel=c.onpointerleave=()=>{drag=null;mx=my=-999};
+document.getElementById('prev').onclick=()=>go(i-1);document.getElementById('next').onclick=()=>go(i+1);
+addEventListener('keydown',e=>{if(e.key==='ArrowLeft')go(i-1);if(e.key==='ArrowRight')go(i+1)});
+addEventListener('hashchange',show);addEventListener('resize',size);
+size();show();requestAnimationFrame(draw);
+</script><script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<canvas id="bg" aria-hidden="true"></canvas>
+<style>
+#bg{position:fixed;inset:0;width:100%;height:100%;z-index:-1;pointer-events:none}
+body{background:#0a0102}
+nav{border-bottom:1px solid #ff3b4e55;background:#0a0102cc}
+nav a,footer button,.cta{border-radius:0;clip-path:polygon(10px 0,100% 0,calc(100% - 10px) 100%,0 100%);text-transform:uppercase;font-size:.75rem;letter-spacing:.05em;padding:.45rem 1.1rem}
+h1{text-transform:uppercase;text-shadow:none;letter-spacing:.01em}
+section p,section ul,section details{max-width:34rem;color:#e8cfd0}
+section.on{border-left:2px solid #ff3348;padding-left:1rem}
+.cta{display:inline-block;background:#e11d35;color:#fff;text-decoration:none;font-weight:700;margin:.5rem 0 1rem}
+footer{border-top:1px solid #ff3b4e55;background:#0a0102cc}
+#num{font:800 1.6rem Unbounded,system-ui,sans-serif}
+@media(min-width:800px){body{display:grid;grid-template:auto 1fr auto/1fr 1fr}nav,footer{grid-column:1/-1}main{grid-area:2/1;align-self:center;max-height:100%;padding:0 3rem}canvas#c{grid-area:2/2;height:100%;min-height:0}}
 </style>
-</head>
-<body>
-<div class="bar" id="bar"></div>
-<div class="tb"><nav id="nl"></nav><span class="sw" id="sw"></span><select id="lb"><option value="en">English</option><option value="ta">தமிழ்</option><option value="hi">हिन्दी</option><option value="ml">മലയാളം</option><option value="lv">Latviešu</option><option value="it">Italiano</option><option value="de">Deutsch</option></select><button id="tm">◐</button></div>
-<div class="n" id="nav"></div><div class="ct" id="ct"></div><div class="toast" id="ts"></div><button id="up" aria-label="Back to top">↑</button>
-<main id="m"></main><div id="lbx"><button id="lx" aria-label="Close">✕</button><div id="lc"></div><img id="li" alt=""></div>
 <script>
-var L="en",TEAM=["Nabeel","Stephen","Jino","Nick"];
-try{var sv=JSON.parse(localStorage.getItem("jvteam"));if(sv&&sv.length==4)TEAM=sv}catch(e){}
-function T(x){var a=String(x).split("|"),e=a[0];if(L=="en")return e;if(L=="ta")return a[1]||e;var d=D[L]||{};if(d[e])return d[e];var r=e.match(/^(.+?) · (.+)$/);if(r)return (d[r[1]]||r[1])+" · "+(d[r[2]]||r[2]);return e}
-var R=[
-["Profile","प्रोफ़ाइल","പ്രൊഫൈൽ","Profils","Profilo","Profil"],["About","परिचय","പരിചയം","Par mani","Chi sono","Über mich"],["Education","शिक्षा","വിദ്യാഭ്യാസം","Izglītība","Istruzione","Ausbildung"],["Studies","पढ़ाई","പഠനം","Studijas","Studi","Studium"],["Skills","कौशल","കഴിവുകൾ","Prasmes","Competenze","Fähigkeiten"],["Languages","भाषाएँ","ഭാഷകൾ","Valodas","Lingue","Sprachen"],["Robotics","रोबोटिक्स","റോബോട്ടിക്സ്","Robotika","Robotica","Robotik"],["Project","प्रोजेक्ट","പ്രോജക്ട്","Projekts","Progetto","Projekt"],["Team","टीम","ടീം","Komanda","Squadra","Team"],["App idea","ऐप आइडिया","ആപ്പ് ആശയം","Lietotnes ideja","Idea app","App-Idee"],["Goal","लक्ष्य","ലക്ഷ്യം","Mērķis","Obiettivo","Ziel"],["Kitchen","रसोई","അടുക്കള","Virtuve","Cucina","Küche"],["Interests","रुचियाँ","താൽപ്പര്യങ്ങൾ","Intereses","Interessi","Interessen"],["Roots","जड़ें","വേരുകൾ","Saknes","Radici","Wurzeln"],["Contact","संपर्क","ബന്ധപ്പെടുക","Kontakti","Contatti","Kontakt"],
-["Joyal Varghese","जोयल वर्गीस","ജോയൽ വർഗീസ്"],["Hello, I'm JV.","नमस्ते, मैं JV हूँ.","ഹലോ, ഞാൻ JV.","Sveiki, es esmu JV.","Ciao, sono JV.","Hallo, ich bin JV."],["Learning by doing.","करके सीखना.","ചെയ്തു പഠിക്കുന്നു.","Mācos darot.","Imparo facendo.","Lernen durch Tun."],["What I use.","मैं क्या इस्तेमाल करता हूँ.","ഞാൻ ഉപയോഗിക്കുന്നത്.","Ko es lietoju.","Cosa uso.","Was ich nutze."],["Seven languages.","सात भाषाएँ.","ഏഴ് ഭാഷകൾ.","Septiņas valodas.","Sette lingue.","Sieben Sprachen."],["Robotics Portfolio","रोबोटिक्स पोर्टफ़ोलियो","റോബോട്ടിക്സ് പോർട്ട്ഫോളിയോ","Robotikas portfolio","Portfolio di robotica","Robotik-Portfolio"],["Drone Simulation","ड्रोन सिमुलेशन","ഡ്രോൺ സിമുലേഷൻ","Drona simulācija","Simulazione drone","Drohnen-Simulation"],["My team","मेरी टीम","എന്റെ ടീം","Mana komanda","Il mio team","Mein Team"],["Google, Munich.","गूगल, म्यूनिख.","ഗൂഗിൾ, മ്യൂണിക്.","Google, Minhene.","Google, Monaco.","Google, München."],["Cooking, too.","खाना बनाना भी.","പാചകവും.","Arī vārīšana.","Anche cucinare.","Auch Kochen."],["What I enjoy.","मुझे क्या पसंद है.","എനിക്ക് ഇഷ്ടമുള്ളത്.","Kas man patīk.","Cosa mi piace.","Was mir Spaß macht."],["Let's talk.","बात करते हैं.","നമുക്ക് സംസാരിക്കാം.","Parunāsim.","Parliamo.","Reden wir."],
-["Software engineering student. I build robots, websites and apps.","सॉफ़्टवेयर इंजीनियरिंग का छात्र. मैं रोबोट, वेबसाइट और ऐप बनाता हूँ.","സോഫ്റ്റ്‌വെയർ എഞ്ചിനീയറിംഗ് വിദ്യാർത്ഥി. ഞാൻ റോബോട്ടുകളും വെബ്സൈറ്റുകളും ആപ്പുകളും നിർമ്മിക്കുന്നു.","Programmatūras inženierijas students. Veidoju robotus, vietnes un lietotnes.","Studente di ingegneria del software. Creo robot, siti web e app.","Student der Softwaretechnik. Ich baue Roboter, Websites und Apps."],
-["I am a student in Riga. I like to build things that work.","मैं रीगा में पढ़ता हूँ. मुझे काम करने वाली चीज़ें बनाना पसंद है.","ഞാൻ റിഗയിൽ പഠിക്കുന്ന വിദ്യാർത്ഥിയാണ്. പ്രവർത്തിക്കുന്ന കാര്യങ്ങൾ നിർമ്മിക്കാൻ എനിക്ക് ഇഷ്ടമാണ്.","Es studēju Rīgā. Man patīk veidot lietas, kas strādā.","Sono uno studente a Riga. Mi piace costruire cose che funzionano.","Ich studiere in Riga. Ich baue gern Dinge, die funktionieren."],
-["I study Information Systems and Software Engineering.","मैं सूचना प्रणाली और सॉफ़्टवेयर इंजीनियरिंग पढ़ता हूँ.","ഞാൻ ഇൻഫർമേഷൻ സിസ്റ്റംസും സോഫ്റ്റ്‌വെയർ എഞ്ചിനീയറിംഗും പഠിക്കുന്നു.","Studēju informācijas sistēmas un programmatūras inženieriju.","Studio sistemi informativi e ingegneria del software.","Ich studiere Informationssysteme und Softwaretechnik."],
-["I gave a class talk on 11 free IBM AI courses.","मैंने 11 मुफ़्त IBM AI कोर्स पर क्लास में प्रस्तुति दी.","11 സൗജന്യ IBM AI കോഴ്സുകളെക്കുറിച്ച് ഞാൻ ക്ലാസ്സിൽ അവതരണം നടത്തി.","Nodarbībā stāstīju par 11 bezmaksas IBM AI kursiem.","Ho presentato in classe 11 corsi IBM AI gratuiti.","Ich habe im Kurs 11 kostenlose IBM-KI-Kurse vorgestellt."],
-["Tap a card to learn more.","और जानने के लिए कार्ड दबाएँ.","കൂടുതൽ അറിയാൻ കാർഡ് തൊടുക.","Pieskaries kartītei, lai uzzinātu vairāk.","Tocca una scheda per saperne di più.","Tippe auf eine Karte für mehr."],
-["Tap a card to hear hello.","नमस्ते सुनने के लिए कार्ड दबाएँ.","ഹലോ കാണാൻ കാർഡ് തൊടുക.","Pieskaries kartītei, lai redzētu sveicienu.","Tocca una scheda per vedere il saluto.","Tippe auf eine Karte für den Gruß."],
-["Our Arduino and robotics work is on GitHub.","हमारा Arduino और रोबोटिक्स काम GitHub पर है.","ഞങ്ങളുടെ Arduino, റോബോട്ടിക്സ് ജോലികൾ GitHub-ൽ ഉണ്ട്.","Mūsu Arduino un robotikas darbi ir GitHub.","Il nostro lavoro Arduino e di robotica è su GitHub.","Unsere Arduino- und Robotik-Arbeit ist auf GitHub."],
-["A website for our smart home idea, with team names and Wokwi links.","हमारे स्मार्ट होम आइडिया की वेबसाइट, टीम के नाम और Wokwi लिंक के साथ.","ഞങ്ങളുടെ സ്മാർട്ട് ഹോം ആശയത്തിനുള്ള വെബ്സൈറ്റ്, ടീം പേരുകളും Wokwi ലിങ്കുകളും സഹിതം.","Vietne mūsu viedās mājas idejai ar komandas vārdiem un Wokwi saitēm.","Un sito per la nostra idea di casa smart, con nomi del team e link Wokwi.","Eine Website für unsere Smart-Home-Idee, mit Teamnamen und Wokwi-Links."],
-["A quadcopter simulation, part of our robotics work.","एक क्वाडकॉप्टर सिमुलेशन, हमारे रोबोटिक्स काम का हिस्सा.","ഒരു ക്വാഡ്കോപ്റ്റർ സിമുലേഷൻ, ഞങ്ങളുടെ റോബോട്ടിക്സ് ജോലിയുടെ ഭാഗം.","Kvadrokoptera simulācija, daļa no mūsu robotikas darba.","Una simulazione di quadricottero, parte del nostro lavoro di robotica.","Eine Quadrocopter-Simulation, Teil unserer Robotik-Arbeit."],
-["Group 4230z. Tap a name to change it.","ग्रुप 4230z. नाम बदलने के लिए दबाएँ.","ഗ്രൂപ്പ് 4230z. പേര് മാറ്റാൻ തൊടുക.","Grupa 4230z. Pieskaries vārdam, lai to mainītu.","Gruppo 4230z. Tocca un nome per cambiarlo.","Gruppe 4230z. Tippe auf einen Namen zum Ändern."],
-["A Flutter app idea. Read stories by swiping up.","एक Flutter ऐप आइडिया. ऊपर स्वाइप करके कहानियाँ पढ़ें.","ഒരു Flutter ആപ്പ് ആശയം. മുകളിലേക്ക് സ്വൈപ്പ് ചെയ്ത് കഥകൾ വായിക്കാം.","Flutter lietotnes ideja. Lasi stāstus, velkot uz augšu.","Un'idea di app Flutter. Leggi storie scorrendo verso l'alto.","Eine Flutter-App-Idee. Geschichten lesen durch Hochwischen."],
-["I am applying for the Summer 2027 software internship.","मैं 2027 की गर्मियों की सॉफ़्टवेयर इंटर्नशिप के लिए आवेदन कर रहा हूँ.","2027 വേനൽക്കാല സോഫ്റ്റ്‌വെയർ ഇന്റേൺഷിപ്പിന് ഞാൻ അപേക്ഷിക്കുന്നു.","Pieteicos 2027. gada vasaras programmatūras praksei.","Mi candido allo stage software dell'estate 2027.","Ich bewerbe mich für das Software-Praktikum im Sommer 2027."],
-["I cook at Sushi Factory (2025 – now). Before that, Kebab Factory (2022 – 2025).","मैं Sushi Factory में खाना बनाता हूँ (2025 – अब). पहले Kebab Factory में (2022 – 2025).","ഞാൻ Sushi Factory-യിൽ പാചകം ചെയ്യുന്നു (2025 – ഇപ്പോൾ). മുമ്പ് Kebab Factory-യിൽ (2022 – 2025).","Es strādāju par pavāru Sushi Factory (2025 – tagad). Iepriekš Kebab Factory (2022 – 2025).","Cucino al Sushi Factory (2025 – oggi). Prima al Kebab Factory (2022 – 2025).","Ich koche bei Sushi Factory (2025 – heute). Davor bei Kebab Factory (2022 – 2025)."],
-["Open to internships and new ideas. Tap to copy.","इंटर्नशिप और नए आइडिया के लिए तैयार. कॉपी करने के लिए दबाएँ.","ഇന്റേൺഷിപ്പുകൾക്കും പുതിയ ആശയങ്ങൾക്കും തയ്യാർ. പകർത്താൻ തൊടുക.","Atvērts praksēm un jaunām idejām. Pieskaries, lai kopētu.","Aperto a stage e nuove idee. Tocca per copiare.","Offen für Praktika und neue Ideen. Zum Kopieren tippen."],
-["Tap to rename","नाम बदलें","പേര് മാറ്റുക","Mainīt vārdu","Rinomina","Umbenennen"],["New name","नया नाम","പുതിയ പേര്","Jauns vārds","Nuovo nome","Neuer Name"],["Copied!","कॉपी हो गया!","പകർത്തി!","Nokopēts!","Copiato!","Kopiert!"],["SCROLL ↓","नीचे स्क्रॉल ↓","താഴേക്ക് ↓","Ritini ↓","Scorri ↓","Scrollen ↓"],["Send an email","ईमेल भेजें","ഇമെയിൽ അയയ്ക്കുക","Sūtīt e-pastu","Invia un'email","E-Mail senden"],
-["Programme","कार्यक्रम","പ്രോഗ്രാം","Programma","Corso","Studiengang"],["Group","ग्रुप","ഗ്രൂപ്പ്","Grupa","Gruppo","Gruppe"],["Semester","सेमेस्टर","സെമസ്റ്റർ","Semestris","Semestre","Semester"],["Finish","समाप्ति","അവസാനം","Beigas","Fine","Abschluss"],["Software Engineering","सॉफ़्टवेयर इंजीनियरिंग","സോഫ്റ്റ്‌വെയർ എഞ്ചിനീയറിംഗ്","Programmatūras inženierija","Ingegneria del software","Softwaretechnik"],["Cooking","खाना बनाना","പാചകം","Vārīšana","Cucina","Kochen"],["Tech projects","टेक प्रोजेक्ट","ടെക് പ്രോജക്ടുകൾ","Tehnoloģiju projekti","Progetti tech","Tech-Projekte"],["Web development","वेब डेवलपमेंट","വെബ് ഡെവലപ്മെന്റ്","Tīmekļa izstrāde","Sviluppo web","Webentwicklung"],["Smart shopping","स्मार्ट खरीदारी","സ്മാർട്ട് ഷോപ്പിംഗ്","Gudra iepirkšanās","Acquisti smart","Smart Shopping"],["Location","स्थान","സ്ഥലം","Atrašanās vieta","Posizione","Ort"],["Email","ईमेल","ഇമെയിൽ","E-pasts","Email","E-Mail"],["Phone","फ़ोन","ഫോൺ","Tālrunis","Telefono","Telefon"],["Riga, Latvia","रीगा, लातविया","റിഗ, ലാത്വിയ","Rīga, Latvija","Riga, Lettonia","Riga, Lettland"]];
-R.push(["Learning","सीखना","പഠനയാത്ര","Mācības","Apprendimento","Lernen"],["I follow the Full Stack JavaScript path.","मैं Full Stack JavaScript पाथ फ़ॉलो कर रहा हूँ.","ഞാൻ Full Stack JavaScript പാത പിന്തുടരുന്നു.","Es ejmu Full Stack JavaScript ceļu.","Seguo il percorso Full Stack JavaScript.","Ich folge dem Full-Stack-JavaScript-Pfad."],["Open on The Odin Project","The Odin Project पर खोलें","The Odin Project-ൽ തുറക്കുക","Atvērt The Odin Project","Apri su The Odin Project","Auf The Odin Project öffnen"],["92% done","92% पूरा","92% പൂർത്തിയായി","92% pabeigts","92% completato","92% erledigt"],["20 lessons · 2 projects","20 पाठ · 2 प्रोजेक्ट","20 പാഠങ്ങൾ · 2 പ്രോജക്ടുകൾ","20 nodarbības · 2 projekti","20 lezioni · 2 progetti","20 Lektionen · 2 Projekte"],["29 lessons · 12 projects","29 पाठ · 12 प्रोजेक्ट","29 പാഠങ്ങൾ · 12 പ്രോജക്ടുകൾ","29 nodarbības · 12 projekti","29 lezioni · 12 progetti","29 Lektionen · 12 Projekte"]);
-R.push(["Completed ✓","पूरा ✓","പൂർത്തിയായി ✓","Pabeigts ✓","Completato ✓","Abgeschlossen ✓"],["I completed 2 courses on the Full Stack JavaScript path.","मैंने Full Stack JavaScript पाथ के 2 कोर्स पूरे किए.","Full Stack JavaScript പാതയിലെ 2 കോഴ്സുകൾ ഞാൻ പൂർത്തിയാക്കി.","Esmu pabeidzis 2 Full Stack JavaScript ceļa kursus.","Ho completato 2 corsi del percorso Full Stack JavaScript.","Ich habe 2 Kurse im Full-Stack-JavaScript-Pfad abgeschlossen."]);
-R.push(["Numbers","आँकड़े","കണക്കുകൾ","Skaitļi","Numeri","Zahlen"],["Journey","सफ़र","യാത്ര","Ceļojums","Percorso","Reise"],["Now","अभी","ഇപ്പോൾ","Tagad","Adesso","Jetzt"],["By the numbers.","आँकड़ों में.","കണക്കുകളിൽ.","Skaitļos.","In numeri.","In Zahlen."],["My journey.","मेरा सफ़र.","എന്റെ യാത്ര.","Mans ceļš.","Il mio percorso.","Meine Reise."],["Right now.","अभी.","ഇപ്പോൾ.","Tieši tagad.","Proprio ora.","Gerade jetzt."],["Tap a year to see more.","और देखने के लिए साल दबाएँ.","കൂടുതൽ കാണാൻ വർഷം തൊടുക.","Pieskaries gadam, lai redzētu vairāk.","Tocca un anno per saperne di più.","Tippe auf ein Jahr für mehr."],["Live time in my two homes.","मेरे दो घरों का लाइव समय.","എന്റെ രണ്ട് വീടുകളിലെ തത്സമയ സമയം.","Laiks manās divās mājās.","Ora esatta nelle mie due case.","Live-Uhrzeit in meinen zwei Zuhause."],["Odin lessons","Odin पाठ","Odin പാഠങ്ങൾ","Odin nodarbības","Lezioni Odin","Odin-Lektionen"],["Odin projects","Odin प्रोजेक्ट","Odin പ്രോജക്ടുകൾ","Odin projekti","Progetti Odin","Odin-Projekte"],["IBM AI courses","IBM AI कोर्स","IBM AI കോഴ്സുകൾ","IBM AI kursi","Corsi IBM AI","IBM-KI-Kurse"],["Graduation","स्नातक","ബിരുദം","Izlaidums","Laurea","Abschlussfeier"]);
-R.push(["India to Riga.","भारत से रीगा तक.","ഇന്ത്യ മുതൽ റിഗ വരെ.","No Indijas līdz Rīgai.","Dall'India a Riga.","Von Indien nach Riga."],["View work","मेरा काम देखें","എന്റെ ജോലി കാണുക","Skatīt darbus","Vedi i lavori","Meine Arbeit ansehen"],["Contact me","संपर्क करें","എന്നെ ബന്ധപ്പെടുക","Sazināties","Contattami","Kontakt aufnehmen"]);
-R.push(["Certificates","प्रमाणपत्र","സർട്ടിഫിക്കറ്റുകൾ","Sertifikāti","Certificati","Zertifikate"],["My certificates.","मेरे प्रमाणपत्र.","എന്റെ സർട്ടിഫിക്കറ്റുകൾ.","Mani sertifikāti.","I miei certificati.","Meine Zertifikate."],["IBM AI courses.","IBM AI कोर्स.","IBM AI കോഴ്സുകൾ.","IBM AI kursi.","Corsi IBM AI.","IBM-KI-Kurse."],["Tap a card to open it.","खोलने के लिए कार्ड दबाएँ.","തുറക്കാൻ കാർഡ് തൊടുക.","Pieskaries kartītei, lai atvērtu.","Tocca una scheda per aprirla.","Tippe auf eine Karte zum Öffnen."],["I am from India. Now I live and study in Latvia.","मैं भारत से हूँ. अब मैं लातविया में रहता और पढ़ता हूँ.","ഞാൻ ഇന്ത്യയിൽ നിന്നാണ്. ഇപ്പോൾ ലാത്വിയയിൽ താമസിച്ച് പഠിക്കുന്നു.","Esmu no Indijas. Tagad dzīvoju un studēju Latvijā.","Vengo dall'India. Ora vivo e studio in Lettonia.","Ich komme aus Indien. Jetzt lebe und studiere ich in Lettland."]);
-var D={hi:{},ml:{},lv:{},it:{},de:{}};
-R.forEach(function(r){["hi","ml","lv","it","de"].forEach(function(l,i){if(r[i+1])D[l][r[0]]=r[i+1]})});
-var CERT=[{t:"AWS Cloud Practitioner Essentials",s:"AWS · June 2026",g:"c",src:"aws.jpg"},{t:"EASA Drone Training A1/A3",s:"Latvia CAA · valid to 2030",g:"c",src:"easa.jpg"},{t:"Java for Programmers",s:"Codecademy · May 2025",g:"c",src:"codecademy.jpg"},{t:"AI Fundamentals: Foundations for Understanding AI",s:"IBM SkillsBuild",g:"i",src:"ibm-ai-fundamentals.jpg"},{t:"IBM AI course 2",s:"IBM SkillsBuild",g:"i",src:""},{t:"IBM AI course 3",s:"IBM SkillsBuild",g:"i",src:""},{t:"IBM AI course 4",s:"IBM SkillsBuild",g:"i",src:""},{t:"IBM AI course 5",s:"IBM SkillsBuild",g:"i",src:""},{t:"IBM AI course 6",s:"IBM SkillsBuild",g:"i",src:""},{t:"IBM AI course 7",s:"IBM SkillsBuild",g:"i",src:""},{t:"IBM AI course 8",s:"IBM SkillsBuild",g:"i",src:""},{t:"IBM AI course 9",s:"IBM SkillsBuild",g:"i",src:""},{t:"IBM AI course 10",s:"IBM SkillsBuild",g:"i",src:""},{t:"IBM AI course 11",s:"IBM SkillsBuild",g:"i",src:""}];
-var P=[
-{cover:1,k:"Profile · 2026|சுயவிவரம் · 2026",t:"Joyal Varghese|ஜோயல் வர்கீஸ்",p:"Software engineering student. I build robots, websites and apps.|மென்பொருள் பொறியியல் மாணவன். ரோபோக்கள், இணையதளங்கள், செயலிகளை உருவாக்குகிறேன்."},
-{k:"01 · About|01 · என்னைப் பற்றி",t:"Hello, I'm JV.|வணக்கம், நான் JV.",p:"I am a student in Riga. I like to build things that work.|நான் ரீகாவில் படிக்கும் மாணவன். வேலை செய்யும் பொருட்களை உருவாக்க பிடிக்கும்."},
-{k:"02 · Education|02 · கல்வி",t:"Riga Nordic University",p:"I study Information Systems and Software Engineering.|தகவல் அமைப்புகள் மற்றும் மென்பொருள் பொறியியல் படிக்கிறேன்.",g:[["Programme|படிப்பு","Software Engineering|மென்பொருள் பொறியியல்"],["Group|குழு","4230z"],["Semester|பருவம்","6th|6வது"],["Finish|முடிவு","Feb 2028|பிப் 2028"]]},
-{k:"03 · Studies|03 · படிப்பு",t:"Learning by doing.|செய்து கற்கிறேன்.",p:"I gave a class talk on 11 free IBM AI courses.|11 இலவச IBM AI படிப்புகள் பற்றி வகுப்பில் பேசினேன்."},
-{k:"04 · Skills|04 · திறமைகள்",t:"What I use.|நான் பயன்படுத்துவது.",p:"Tap a card to learn more.|மேலும் அறிய அட்டையைத் தட்டவும்.",g:[["Web|இணையம்","HTML · CSS · JS","I make web pages like this one.|இது போன்ற பக்கங்களை உருவாக்குகிறேன்."],["Arduino","Circuits|மின்சுற்றுகள்","I use it for robotics projects.|ரோபோடிக்ஸ் திட்டங்களுக்கு பயன்படுத்துகிறேன்."],["Flutter","Mobile apps|மொபைல் செயலிகள்","Swipe Up is my Flutter idea.|Swipe Up என் Flutter யோசனை."],["GitHub","Share code|கோடு பகிர்வு","My robotics site is hosted there.|என் ரோபோடிக்ஸ் தளம் அங்கே உள்ளது."],["Automation|தானியக்கம்","Documents|ஆவணங்கள்","I like making paperwork automatic.|ஆவண வேலையை தானாக்க பிடிக்கும்."]]},
-{k:"05 · Languages|05 · மொழிகள்",t:"Seven languages.|ஏழு மொழிகள்.",p:"Tap a card to hear hello.|வணக்கம் அறிய அட்டையைத் தட்டவும்.",g:[["English","Good|நன்றாக","Hello"],["Malayalam|மலையாளம்","","നമസ്കാരം"],["Tamil|தமிழ்","","வணக்கம்"],["Hindi|இந்தி","","नमस्ते"],["German|ஜெர்மன்","A little|கொஞ்சம்","Hallo"],["Italian|இத்தாலியன்","A little|கொஞ்சம்","Ciao"],["Latvian|லாட்வியன்","A little|கொஞ்சம்","Sveiki"]]},
-{k:"06 · Robotics|06 · ரோபோடிக்ஸ்",t:"Robotics Portfolio|ரோபோடிக்ஸ் தொகுப்பு",p:"Our Arduino and robotics work is on GitHub.|எங்கள் Arduino, ரோபோடிக்ஸ் வேலைகள் GitHub-இல் உள்ளன.",g:[["Smart Eco House","","A smart home idea.|ஸ்மார்ட் வீடு யோசனை."],["Quadcopter|குவாட்காப்டர்","Simulation|சிமுலேஷன்","A drone that flies in a simulation.|சிமுலேஷனில் பறக்கும் ட்ரோன்."],["Wokwi","Live demos|நேரடி டெமோ","We share our demos by link.|டெமோக்களை இணைப்பில் பகிர்கிறோம்."]]},
-{k:"07 · Project|07 · திட்டம்",t:"Smart Eco House",p:"A website for our smart home idea, with team names and Wokwi links.|எங்கள் ஸ்மார்ட் வீடு யோசனைக்கான இணையதளம். குழு பெயர்கள், Wokwi இணைப்புகளுடன்."},
-{k:"08 · Project|08 · திட்டம்",t:"Drone Simulation|ட்ரோன் சிமுலேஷன்",p:"A quadcopter simulation, part of our robotics work.|குவாட்காப்டர் சிமுலேஷன், எங்கள் ரோபோடிக்ஸ் வேலையின் பகுதி."},
-{k:"09 · Team|09 · குழு",t:"My team|என் குழு",p:"Group 4230z. Tap a name to change it.|குழு 4230z. பெயரை மாற்ற தட்டவும்.",team:1},
-{k:"10 · App idea|10 · செயலி யோசனை",t:"Swipe Up",p:"A Flutter app idea. Read stories by swiping up.|Flutter செயலி யோசனை. மேலே ஸ்வைப் செய்து கதைகள் படிக்கலாம்."},
-{k:"11 · Goal|11 · இலக்கு",t:"Google, Munich.|கூகுள், மியூனிக்.",p:"I am applying for the Summer 2027 software internship.|2027 கோடை மென்பொருள் இன்டர்ன்ஷிப்புக்கு விண்ணப்பிக்கிறேன்."},
-{k:"12 · Kitchen|12 · சமையலறை",t:"Cooking, too.|சமையலும் தான்.",p:"I cook at Sushi Factory (2025 – now). Before that, Kebab Factory (2022 – 2025).|Sushi Factory-இல் சமைக்கிறேன் (2025 – இப்போது). முன்பு Kebab Factory (2022 – 2025)."},
-{k:"13 · Interests|13 · ஆர்வங்கள்",t:"What I enjoy.|எனக்கு பிடித்தவை.",g:[["Cooking|சமையல்","","Food is my other craft.|சமையல் என் இன்னொரு கலை."],["Tech projects|தொழில்நுட்ப திட்டங்கள்","","I love building things.|உருவாக்குவது பிடிக்கும்."],["Web development|இணைய உருவாக்கம்","","Making pages come alive.|பக்கங்களை உயிர்ப்பிக்க."]]},
-{k:"14 · Roots|14 · வேர்கள்",t:"India to Riga.|இந்தியா முதல் ரீகா வரை.",p:"I am from India. Now I live and study in Latvia.|நான் இந்தியாவைச் சேர்ந்தவன். இப்போது லாட்வியாவில் வாழ்ந்து படிக்கிறேன்."},
-{k:"15 · Learning|15 · கற்றல்",t:"The Odin Project",p:"I completed 2 courses on the Full Stack JavaScript path.|நான் Full Stack JavaScript பாதையில் 2 படிப்புகளை முடித்தேன்.",ring:100,g:[["Intermediate HTML and CSS","Completed ✓|முடிந்தது ✓","20 lessons · 2 projects|20 பாடங்கள் · 2 திட்டங்கள்"],["JavaScript","Completed ✓|முடிந்தது ✓","29 lessons · 12 projects|29 பாடங்கள் · 12 திட்டங்கள்"]],link:"https://www.theodinproject.com/paths/full-stack-javascript/courses/intermediate-html-and-css"},
-{k:"16 · Numbers|16 · கணக்குகள்",t:"By the numbers.|எண்களில்.",stats:[[49,"Odin lessons|Odin பாடங்கள்"],[14,"Odin projects|Odin திட்டங்கள்"],[11,"IBM AI courses|IBM AI படிப்புகள்"],[7,"Languages|மொழிகள்"]]},
-{k:"17 · Journey|17 · பயணம்",t:"My journey.|என் பயணம்.",p:"Tap a year to see more.|மேலும் காண ஆண்டைத் தட்டவும்.",g:[["2022","Kebab Factory","My first kitchen job.|எனது முதல் சமையலறை வேலை."],["2025","Sushi Factory","I cook here now.|இப்போது இங்கே சமைக்கிறேன்."],["2026","RNU","6th semester, Software Engineering.|6வது பருவம், மென்பொருள் பொறியியல்."],["2027","Google","My internship goal.|என் இன்டர்ன்ஷிப் இலக்கு."],["2028","Graduation|பட்டம்","Expected in February.|பிப்ரவரியில் எதிர்பார்க்கப்படுகிறது."]]},
-{k:"18 · Now|18 · இப்போது",t:"Right now.|இப்போது.",p:"Live time in my two homes.|என் இரு வீடுகளிலும் இப்போதைய நேரம்.",clock:1},
-{k:"13 · Certificates|13 · சான்றிதழ்கள்",t:"My certificates.|என் சான்றிதழ்கள்.",p:"Tap a card to open it.|திறக்க அட்டையைத் தட்டவும்.",certs:"c"},
-{k:"14 · IBM SkillsBuild|14 · IBM SkillsBuild",t:"IBM AI courses.|IBM AI படிப்புகள்.",p:"Tap a card to open it.|திறக்க அட்டையைத் தட்டவும்.",certs:"i"},
-{k:"16 · Contact|16 · தொடர்பு",t:"Let's talk.|பேசலாம்.",p:"Open to internships and new ideas. Tap to copy.|இன்டர்ன்ஷிப், புதிய யோசனைகளுக்கு தயார். நகலெடுக்க தட்டவும்.",g:[["Email|மின்னஞ்சல்","joyal4653@gmail.com","","c"],["Phone|தொலைபேசி","+371 26235998","","c"],["Location|இடம்","Riga, Latvia|ரீகா, லாட்வியா"]],last:1}
-];
-P=P.filter(function(s){return !(s.stats||s.clock||s.team||/Journey|Goal|Kitchen/.test(s.k))});
-var m=document.getElementById('m'),nav=document.getElementById('nav'),ct=document.getElementById('ct'),io,cur=0;
-function card(c,s,j){
- var cp=c[3]=="c";
- return '<div class="c" data-t="'+(s.team?'t':cp?'c':'o')+'" data-j="'+j+'" data-v="'+c[1]+'">'+(s.team?'<span>'+TEAM[j]+'</span><small>'+T("Tap to rename|பெயர் மாற்ற")+'</small>':T(c[0])+(c[1]?'<small>'+T(c[1])+'</small>':'')+(c[2]?'<div class="d">'+T(c[2])+'</div>':''))+'</div>';
+(()=>{
+let v=.12;
+const b=document.getElementById('bg');
+let px=0,py=0;
+(()=>{
+if(!window.THREE)return;
+let R;try{R=new THREE.WebGLRenderer({canvas:b,antialias:true})}catch(e){return}
+R.setPixelRatio(Math.min(devicePixelRatio||1,1.5));R.setClearColor(0x190306);
+const sc=new THREE.Scene(),cam=new THREE.PerspectiveCamera(68,1,.1,200);sc.fog=new THREE.Fog(0x190306,12,95);
+const skin=()=>{const o=document.createElement('canvas');o.width=128;o.height=512;const g=o.getContext('2d');
+  const gr=g.createLinearGradient(0,0,0,512);gr.addColorStop(0,'#d93a24');gr.addColorStop(.6,'#7a0f18');gr.addColorStop(1,'#1c0306');g.fillStyle=gr;g.fillRect(0,0,128,512);
+  g.strokeStyle='#ff8a6a';g.lineWidth=2;g.strokeRect(2,2,124,508);
+  for(let n=0;n<14;n++){let X=10+Math.random()*108,Y=Math.random()*480;g.globalAlpha=.3+Math.random()*.6;g.beginPath();g.moveTo(X,Y);Y+=20+Math.random()*60;g.lineTo(X,Y);X+=Math.random()*40-20;Y+=16;g.lineTo(X,Y);g.lineTo(X,Y+Math.random()*50);g.stroke();g.fillStyle='#ffd2b8';g.fillRect(X-3,Y-3,6,6)}
+  return new THREE.CanvasTexture(o)};
+const mats=[0,1,2,3].map(()=>new THREE.MeshBasicMaterial({map:skin()}));
+const box=new THREE.BoxGeometry(1,1,1),towers=[];
+for(let n=0;n<70;n++){const m=new THREE.Mesh(box,mats[n%4]),side=n%2?1:-1,h=6+Math.random()*20;
+  m.scale.set(1.5+Math.random()*2.5,h,1.5+Math.random()*2.5);m.position.set(side*(5.5+Math.random()*13),-9+h/2,-Math.random()*110);sc.add(m);towers.push(m)}
+const glow=(c,o)=>new THREE.MeshBasicMaterial({color:c,transparent:true,opacity:o,blending:THREE.AdditiveBlending,depthWrite:false});
+const floor=new THREE.GridHelper(220,70,0xff2438,0x5a0a14);floor.position.y=-9;sc.add(floor);
+const beams=[[-3.5,3],[4,-2.5],[-5,-4]].map(([X,Y])=>{const m=new THREE.Mesh(box,glow(0xff6a55,.55));m.scale.set(.05,.05,160);m.position.set(X,Y,-60);sc.add(m);return m});
+const dials=[-1,1].map(side=>{const g=new THREE.Group();
+  [2,1.5,.6].forEach((r,k)=>g.add(new THREE.Mesh(new THREE.TorusGeometry(r,k?.04:.14,8,60),glow(side<0?0xff4a3a:0xffb59a,.8))));
+  for(let n=0;n<36;n++){const t=new THREE.Mesh(box,glow(0xffd9c8,.7)),a=n/36*Math.PI*2;t.scale.set(n%3?.12:.35,.04,.04);t.position.set(Math.cos(a)*1.75,Math.sin(a)*1.75,0);t.rotation.z=a;g.add(t)}
+  g.position.set(side*6,1.5,-17);sc.add(g);return g});
+const N=500,pos=new Float32Array(N*3),geo=new THREE.BufferGeometry();geo.setAttribute('position',new THREE.BufferAttribute(pos,3));
+const dot=document.createElement('canvas');dot.width=dot.height=64;const dg=dot.getContext('2d'),rg=dg.createRadialGradient(32,32,0,32,32,32);rg.addColorStop(0,'#fff');rg.addColorStop(.3,'#ffb09a');rg.addColorStop(1,'transparent');dg.fillStyle=rg;dg.fillRect(0,0,64,64);
+sc.add(new THREE.Points(geo,new THREE.PointsMaterial({size:.35,map:new THREE.CanvasTexture(dot),transparent:true,blending:THREE.AdditiveBlending,depthWrite:false})));
+function frame(t){
+  v+=(.12-v)*.035;
+  for(const m of towers){m.position.z+=v;if(m.position.z>6)m.position.z-=116}
+  floor.position.z=(floor.position.z+v)%(220/70);
+  dials.forEach((d,k)=>{d.rotation.z+=(k?-1:1)*(.004+v*.02);d.rotation.y=Math.sin(t/2200+k*3)*.6;d.position.y=1.5+Math.sin(t/1500+k*2)*.6});
+  beams.forEach((m,k)=>m.material.opacity=.35+.25*Math.sin(t/500+k*2));
+  for(let n=0;n<N;n++){const u=(n/N+t/22000)%1;pos[n*3]=(u-.5)*44;pos[n*3+1]=Math.sin(u*14+t/900+n%5)*1.6+(n%7-3)*.18-.5;pos[n*3+2]=-14+Math.cos(u*9+n%11)*4}
+  geo.attributes.position.needsUpdate=true;
+  cam.position.x+=(px*3-cam.position.x)*.04;cam.position.y+=(-py*2-cam.position.y)*.04;cam.lookAt(0,0,-30);
+  cam.fov=68+Math.min(v,1.6)*14;cam.updateProjectionMatrix();R.render(sc,cam);
+  if(!still)requestAnimationFrame(frame);
 }
-function build(){
- var h='';nav.innerHTML='';
- P.forEach(function(s,i){
-  var g=s.g;if(s.team)g=TEAM.map(function(n){return [n]});
-  h+='<section id="p'+i+'">'+(s.cover?'<div class="ring">JV</div>':'<div style="display:none"></div>')+'<div class="k">'+T(s.k).replace(/^\d\d/,(i<10?'0':'')+i)+'</div>'+(s.cover?'<h1>':'<h2>')+T(s.t)+(s.cover?'</h1>':'</h2>')+(s.p?'<p class="p">'+T(s.p)+'</p>':'');
-  if(s.certs)h+=(s.certs=="i"?'<span class="pill">'+CERT.filter(function(c){return c.g=="i"&&c.src}).length+' / 11</span>':'')+certsGrid(s.certs);
-  if(s.stats)h+='<div class="g">'+s.stats.map(function(c){return '<div class="c" data-t="n" data-n="'+c[0]+'"><span class="num">0</span>'+T(c[1])+'</div>'}).join('')+'</div>';
-  if(s.clock)h+='<div class="g">'+[["Riga","Europe/Riga"],["India","Asia/Kolkata"]].map(function(c){return '<div class="c" data-t="x"><b class="tm" data-tz="'+c[1]+'">--:--:--</b>'+c[0]+'</div>'}).join('')+'</div>';
-  if(s.ring)h+='<div class="pr" style="--v:'+s.ring+'%"><b>'+s.ring+'%</b></div>';
-  if(g)h+='<div class="g">'+g.map(function(c,j){return card(c,s,j)}).join('')+'</div>';
-  if(s.link)h+='<a class="b" target="_blank" rel="noopener" href="'+s.link+'">'+T("Open on The Odin Project|The Odin Project-இல் திற")+'</a>';
-  if(s.last)h+='<a class="b" href="mailto:joyal4653@gmail.com">'+T("Send an email|மின்னஞ்சல் அனுப்பு")+'</a>';
-  if(s.cover){var ch=["HTML","CSS","JavaScript","Arduino","Flutter","GitHub","Wokwi","IBM AI"].map(function(x){return '<span>'+x+'</span>'}).join('');h+='<div class="cta"><a class="b" data-go="r">'+T("View work|என் வேலை")+'</a><a class="b o2" data-go="c">'+T("Contact me|தொடர்பு கொள்ள")+'</a></div><div class="mq"><div>'+ch+ch+'</div></div>'}
-  if(s.cover)h+='<div class="hint">'+T("SCROLL ↓|கீழே ஸ்க்ரோல் ↓")+'</div>';
-  h+='</section>';
-  nav.insertAdjacentHTML('beforeend','<i data-i="'+i+'"></i>');
- });
- m.innerHTML=h;document.getElementById('nl').innerHTML=P.map(function(s,i){return i?'<a data-i="'+i+'">'+T(s.k).split(' · ')[1]+'</a>':''}).join('');
- if(io)io.disconnect();
- io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');cur=+e.target.id.slice(1);set();cnt(e.target)}})},{threshold:.08});
- document.querySelectorAll('section').forEach(function(s){io.observe(s)});
- document.documentElement.lang=L;
- document.getElementById('lb').value=L;
-}
-function set(){var al=document.querySelectorAll('#nl a');for(var k=0;k<al.length;k++)al[k].className=(k+1==cur)?'on':'';if(al[cur-1])document.getElementById('nl').scrollLeft=al[cur-1].offsetLeft-60;for(var j=0;j<nav.children.length;j++)nav.children[j].className=j==cur?'on':'';ct.textContent=(cur+1)+' / '+P.length}
-function go(i){i=Math.max(0,Math.min(P.length-1,i));document.getElementById('p'+i).scrollIntoView()}
-function toast(t){var e=document.getElementById('ts');e.textContent=t;e.className='toast s';setTimeout(function(){e.className='toast'},1600)}
-nav.onclick=function(e){var i=e.target.getAttribute&&e.target.getAttribute('data-i');if(i!=null)go(+i)};
-m.onclick=function(e){
- var gb=e.target.closest('[data-go]');if(gb){var q=gb.getAttribute('data-go')=='c'?P.length-1:P.findIndex(function(s){return /Robotics/.test(s.k)});document.getElementById('p'+q).scrollIntoView();return}
- var c=e.target.closest('.c');if(!c)return;var t=c.getAttribute('data-t'),j=+c.getAttribute('data-j');
- if(t=='t'){var n=prompt(T("New name|புதிய பெயர்"),TEAM[j]);if(n&&n.trim()){TEAM[j]=n.trim().slice(0,24);try{localStorage.setItem("jvteam",JSON.stringify(TEAM))}catch(x){}c.querySelector('span').textContent=TEAM[j]}}
- else if(t=='c'){var v=c.getAttribute('data-v');try{navigator.clipboard.writeText(v);toast(T("Copied!|நகலெடுக்கப்பட்டது!"))}catch(x){toast(v)}}
- else if(t=='z')openCert(j);
- else if(t=='n')cnt(c.parentNode);
- else c.classList.toggle('open');
-};
-document.getElementById('lb').onchange=function(){L=this.value;var y=cur;build();document.documentElement.style.scrollBehavior='auto';go(y);document.documentElement.style.scrollBehavior=''};
-document.getElementById('tm').onclick=function(){var r=document.documentElement,d=r.getAttribute('data-theme');var dark=d?d=="dark":matchMedia('(prefers-color-scheme:dark)').matches;r.setAttribute('data-theme',dark?'light':'dark')};
-document.onkeydown=function(e){if(e.key=='ArrowDown'||e.key=='PageDown'){e.preventDefault();go(cur+1)}if(e.key=='ArrowUp'||e.key=='PageUp'){e.preventDefault();go(cur-1)}};
-window.onscroll=function(){var d=document.documentElement,u=document.getElementById('up'),sh=d.scrollTop>600;u.style.opacity=sh?1:0;u.style.pointerEvents=sh?'auto':'none';document.getElementById('bar').style.width=(100*d.scrollTop/(d.scrollHeight-d.clientHeight||1))+'%'};
-function cnt(sc){sc.querySelectorAll('[data-n]').forEach(function(c){var n=+c.getAttribute('data-n'),el=c.querySelector('.num'),t0=null;function f(t){if(!t0)t0=t;var p=Math.min(1,(t-t0)/1200);el.textContent=Math.round(n*(1-Math.pow(1-p,3)));if(p<1)requestAnimationFrame(f)}requestAnimationFrame(f)})}
-setInterval(function(){document.querySelectorAll('[data-tz]').forEach(function(e){e.textContent=new Date().toLocaleTimeString('en-GB',{timeZone:e.getAttribute('data-tz')})})},1000);
-var sw=document.getElementById('sw');[["#b8892b","#e6c673"],["#8e9096","#c9ccd1"],["#c0577a","#e8a2b9"],["#3b7ddd","#9cc3f5"]].forEach(function(c){var i=document.createElement('i');i.style.background=c[0];i.onclick=function(){var r=document.documentElement.style;r.setProperty('--gold',c[0]);r.setProperty('--gold2',c[1])};sw.appendChild(i)});
-function certsGrid(g){return '<div class="g">'+CERT.map(function(c,j){return c.g==g?'<div class="c cert'+(c.src?'':' blank')+'" data-t="z" data-j="'+j+'">'+(c.src?'<img src="'+c.src+'" alt="">':'<div class="ph"></div>')+'<span>'+c.t+'</span><small>'+c.s+'</small></div>':''}).join('')+'</div>'}
-var lbx=document.getElementById('lbx'),li=document.getElementById('li'),lc=document.getElementById('lc');
-function openCert(j){var c=CERT[j];li.style.display=c.src?'':'none';if(c.src)li.src=c.src;li.className='';lc.textContent=c.src?c.t:c.t+' — not added yet';lbx.scrollTop=0;lbx.classList.add('o');document.body.style.overflow='hidden'}
-function closeCert(){lbx.classList.remove('o');document.body.style.overflow=''}
-document.getElementById('lx').onclick=closeCert;
-lbx.onclick=function(e){if(e.target==lbx)closeCert()};
-li.onclick=function(){li.classList.toggle('z')};
-document.addEventListener('keydown',function(e){if(e.key=='Escape')closeCert()});
-document.onkeydown=null;
-document.getElementById('nl').onclick=function(e){var a=e.target.closest('a');if(a)document.getElementById('p'+a.getAttribute('data-i')).scrollIntoView()};
-document.getElementById('up').onclick=function(){scrollTo({top:0})};
-var gl=document.createElement('div');gl.className='glow';document.body.appendChild(gl);
-document.addEventListener('pointermove',function(e){gl.style.left=e.clientX+'px';gl.style.top=e.clientY+'px';var c=e.target.closest&&e.target.closest('.c');if(c&&e.pointerType=='mouse'){var r=c.getBoundingClientRect();c.style.transform='perspective(600px) rotateY('+(((e.clientX-r.left)/r.width-.5)*14)+'deg) rotateX('+(-((e.clientY-r.top)/r.height-.5)*14)+'deg) scale(1.04)'}});
-document.addEventListener('pointerout',function(e){var c=e.target.closest&&e.target.closest('.c');if(c)c.style.transform=''});
-document.addEventListener('click',function(e){for(var i=0;i<10;i++){var s=document.createElement('i');s.className='sp';s.style.left=e.clientX+'px';s.style.top=e.clientY+'px';document.body.appendChild(s);(function(s,a){requestAnimationFrame(function(){s.style.transform='translate('+Math.cos(a)*60+'px,'+Math.sin(a)*60+'px) scale(.2)';s.style.opacity=0});setTimeout(function(){s.remove()},750)})(s,i*.63)}});
-var mn=document.createElement('div');mn.className='menu';document.body.appendChild(mn);
-ct.onclick=function(){mn.innerHTML=P.map(function(s,i){return '<a data-i="'+i+'">'+T(s.k)+' — '+T(s.t)+'</a>'}).join('');mn.classList.add('o')};
-mn.onclick=function(e){var i=e.target.getAttribute('data-i');mn.classList.remove('o');if(i!=null){document.documentElement.style.scrollBehavior='auto';go(+i);document.documentElement.style.scrollBehavior=''}};
-build();
+const fit=()=>{R.setSize(innerWidth,innerHeight,false);cam.aspect=innerWidth/innerHeight;cam.updateProjectionMatrix();if(still)frame(0)};
+addEventListener('resize',fit);
+addEventListener('pointermove',e=>{px=e.clientX/innerWidth-.5;py=e.clientY/innerHeight-.5});
+fit();if(!still)requestAnimationFrame(frame);
+})();
+S.forEach((s,n)=>{const m=(n+1)%S.length,a=document.createElement('a');a.className='cta';a.href='#'+S[m].id.slice(2);a.textContent='Next: '+L[m].textContent;s.append(a)});
+const pad=n=>String(n).padStart(2,'0');
+const count=()=>{document.getElementById('num').textContent=pad(i+1)+' / '+S.length;v=1.8};
+addEventListener('hashchange',count);count();
+const el=document.querySelector('main');let start;
+el.addEventListener('touchstart',e=>start=[e.touches[0].clientX,e.touches[0].clientY],{passive:true});
+el.addEventListener('touchend',e=>{const dx=e.changedTouches[0].clientX-start[0],dy=e.changedTouches[0].clientY-start[1];if(Math.abs(dx)>60&&Math.abs(dx)>Math.abs(dy)*2)go(i+(dx<0?1:-1))});
+})();
 </script>
-</body>
-</html>
+<style>
+.g{display:grid;grid-template-columns:repeat(auto-fill,minmax(8.5rem,1fr));gap:.7rem;margin:.8rem 0;perspective:700px;max-width:34rem}
+.k{font:inherit;text-align:left;color:#ffeceb;background:linear-gradient(145deg,#4a0a14,#1b0306);border:1px solid #ff3b4e66;padding:.8rem;box-shadow:5px 6px 0 #6d0b18;transform:rotateX(var(--x,0deg)) rotateY(var(--y,0deg));transform-style:preserve-3d;transition:transform .2s}
+.k b{display:block;font:500 1.05rem Unbounded,system-ui,sans-serif;transform:translateZ(28px);overflow-wrap:anywhere}
+.k span{display:block;font-size:.85rem;color:#e8b9bc;transform:translateZ(14px)}
+main{perspective:900px}
+section.on{animation:flip .7s cubic-bezier(.2,.8,.2,1);transform-origin:left center}
+@keyframes flip{from{opacity:0;transform:rotateY(-35deg) translateZ(-120px)}}
+.g .k{animation:pop .8s backwards}.g .k:nth-child(2n){animation-delay:.12s}.g .k:nth-child(3n){animation-delay:.24s}
+@keyframes pop{from{opacity:0;transform:translateZ(-300px) rotateX(70deg)}}
+@media(prefers-reduced-motion:reduce){section.on,.g .k{animation:none}}
+</style>
+<script>
+(()=>{
+const calm=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const flat=()=>document.querySelectorAll('.k').forEach(k=>{k.style.removeProperty('--x');k.style.removeProperty('--y')});
+if(!calm){
+  const tilt=e=>{const k=e.target.closest('.k');if(!k)return;const r=k.getBoundingClientRect();
+    k.style.setProperty('--y',((e.clientX-r.left)/r.width-.5)*30+'deg');k.style.setProperty('--x',(.5-(e.clientY-r.top)/r.height)*30+'deg')};
+  addEventListener('pointermove',tilt);addEventListener('pointerdown',tilt);addEventListener('pointerup',()=>setTimeout(flat,300));addEventListener('pointercancel',flat);
+  document.addEventListener('pointerout',e=>{const k=e.target.closest('.k');if(k&&!k.contains(e.relatedTarget))flat()});
+}
+document.querySelectorAll('[data-h]').forEach(k=>k.onclick=()=>{const b=k.querySelector('b'),n=b.textContent;b.textContent=k.dataset.h;k.dataset.h=n});
+const clock=()=>document.querySelectorAll('[data-tz]').forEach(b=>b.textContent=new Date().toLocaleTimeString('en-GB',{timeZone:b.dataset.tz,hour:'2-digit',minute:'2-digit'}));
+clock();setInterval(clock,1000);
+})();
+</script>
+<style>
+main{text-shadow:0 1px 4px #000,0 0 12px #000}
+h1{background:linear-gradient(100deg,#fff 30%,#ff8a6a 50%,#fff 70%) 0/250% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;text-shadow:none;animation:shine 5s linear infinite}
+@keyframes shine{to{background-position:-250% 0}}
+.k{backdrop-filter:blur(6px);background:linear-gradient(145deg,#6a0f1ccc,#1b0306cc)}
+@media(prefers-reduced-motion:reduce){h1{animation:none}}
+</style>
+</body></html>
